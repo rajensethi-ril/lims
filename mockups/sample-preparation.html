@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Sample Preparation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .form-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .info-section { background: #f8f9fa; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; }
+        .info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .info-item { font-size: 0.9rem; }
+        .info-item label { color: #7f8c8d; }
+        .info-item .value { font-weight: 600; color: #2c3e50; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group label.required::after { content: " *"; color: #e74c3c; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .form-group textarea { min-height: 80px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .steps-checklist { background: #f8f9fa; padding: 1.5rem; border-radius: 4px; margin: 1rem 0; }
+        .step-item { background: white; padding: 1rem; border-radius: 4px; margin-bottom: 1rem; border-left: 4px solid #3498db; display: flex; justify-content: space-between; align-items: center; }
+        .step-item.completed { border-left-color: #27ae60; }
+        .step-info { flex: 1; }
+        .step-info .step-number { font-weight: 600; color: #2c3e50; }
+        .step-info .step-desc { font-size: 0.9rem; color: #7f8c8d; margin-top: 0.25rem; }
+        .step-status { padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+        .step-status-pending { background: #ecf0f1; color: #7f8c8d; }
+        .step-status-completed { background: #d4edda; color: #155724; }
+        .equipment-reagents { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+        .equipment-list, .reagents-list { background: #f8f9fa; padding: 1rem; border-radius: 4px; }
+        .list-item { padding: 0.75rem; background: white; border-radius: 4px; margin-bottom: 0.5rem; }
+        .list-item strong { color: #2c3e50; }
+        .list-item small { color: #7f8c8d; display: block; margin-top: 0.25rem; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; margin-right: 1rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn:hover { opacity: 0.9; }
+        .form-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1; }
+        .validation-section { background: #fff3cd; padding: 1rem; border-radius: 4px; margin: 1rem 0; border-left: 4px solid #f39c12; }
+        .validation-item { margin-top: 0.5rem; }
+        .validation-item input[type="checkbox"] { margin-right: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Sample Preparation</h1>
+        <div>Welcome, <strong>Technician A</strong> | Technician</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="form-card">
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Sample Preparation</h2>
+            
+            <div class="info-section">
+                <div class="info-row">
+                    <div class="info-item">
+                        <label>Sample ID:</label>
+                        <div class="value">SMP-2024-00124</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Sample Name:</label>
+                        <div class="value">Active Pharmaceutical Ingredient</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Sample Type:</label>
+                        <div class="value">Raw Material</div>
+                    </div>
+                </div>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label class="required">SOP Reference</label>
+                    <select>
+                        <option value="">-- Select SOP --</option>
+                        <option value="SOP-001" selected>SOP-001 - Sample Preparation for Chemical Analysis</option>
+                        <option value="SOP-002">SOP-002 - Sample Preparation for Physical Testing</option>
+                        <option value="SOP-003">SOP-003 - Sample Preparation for Microbiological Testing</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Preparation Steps</label>
+                    <div class="steps-checklist">
+                        <div class="step-item completed">
+                            <div class="step-info">
+                                <div class="step-number">Step 1: Sample Weighing</div>
+                                <div class="step-desc">Weigh required quantity of sample</div>
+                            </div>
+                            <span class="step-status step-status-completed">✓ Completed</span>
+                        </div>
+                        <div class="step-item completed">
+                            <div class="step-info">
+                                <div class="step-number">Step 2: Solvent Addition</div>
+                                <div class="step-desc">Add appropriate solvent as per SOP</div>
+                            </div>
+                            <span class="step-status step-status-completed">✓ Completed</span>
+                        </div>
+                        <div class="step-item completed">
+                            <div class="step-info">
+                                <div class="step-number">Step 3: Mixing/Homogenization</div>
+                                <div class="step-desc">Mix sample thoroughly for 5 minutes</div>
+                            </div>
+                            <span class="step-status step-status-completed">✓ Completed</span>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-info">
+                                <div class="step-number">Step 4: Filtration</div>
+                                <div class="step-desc">Filter sample through 0.45μm filter</div>
+                            </div>
+                            <span class="step-status step-status-pending">Pending</span>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-info">
+                                <div class="step-number">Step 5: Final Validation</div>
+                                <div class="step-desc">Validate prepared sample quality</div>
+                            </div>
+                            <span class="step-status step-status-pending">Pending</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="equipment-reagents">
+                    <div class="equipment-list">
+                        <label style="display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600;">Equipment Used</label>
+                        <div class="list-item">
+                            <strong>EQ-001</strong> - Analytical Balance<br>
+                            <small>Calibrated: 2024-01-10 | Status: Active</small>
+                        </div>
+                        <div class="list-item">
+                            <strong>EQ-010</strong> - Magnetic Stirrer<br>
+                            <small>Calibrated: 2024-01-05 | Status: Active</small>
+                        </div>
+                    </div>
+                    <div class="reagents-list">
+                        <label style="display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600;">Reagents/Consumables Used</label>
+                        <div class="list-item">
+                            <strong>Methanol (HPLC Grade)</strong><br>
+                            <small>Batch: MTH-2024-001 | Expiry: 2025-06-30 | Qty: 50 ml</small>
+                        </div>
+                        <div class="list-item">
+                            <strong>Filter Paper 0.45μm</strong><br>
+                            <small>Batch: FLT-2024-005 | Expiry: 2026-12-31 | Qty: 1 piece</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Temperature (°C)</label>
+                        <input type="number" step="0.1" value="25.0" placeholder="Enter temperature">
+                    </div>
+                    <div class="form-group">
+                        <label>Humidity (%)</label>
+                        <input type="number" step="0.1" value="55.0" placeholder="Enter humidity">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Preparation Duration (minutes)</label>
+                    <input type="number" value="45" placeholder="Enter duration">
+                </div>
+
+                <div class="form-group">
+                    <label>Preparation Batch ID</label>
+                    <input type="text" value="PREP-2024-00124" readonly style="background: #ecf0f1;">
+                </div>
+
+                <div class="validation-section">
+                    <h4 style="color: #2c3e50; margin-bottom: 1rem;">Preparation Validation Checklist</h4>
+                    <div class="validation-item">
+                        <input type="checkbox" id="val1" checked>
+                        <label for="val1">All preparation steps completed</label>
+                    </div>
+                    <div class="validation-item">
+                        <input type="checkbox" id="val2" checked>
+                        <label for="val2">Equipment calibration verified</label>
+                    </div>
+                    <div class="validation-item">
+                        <input type="checkbox" id="val3" checked>
+                        <label for="val3">Reagent expiry dates verified</label>
+                    </div>
+                    <div class="validation-item">
+                        <input type="checkbox" id="val4">
+                        <label for="val4">Quality checks performed</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Remarks</label>
+                    <textarea placeholder="Any additional remarks or observations">Sample prepared as per SOP-001. All steps completed successfully. Sample ready for testing.</textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary">Save Draft</button>
+                    <button type="submit" class="btn btn-success">Complete Preparation</button>
+                    <a href="sample-details.html?id=SMP-2024-00124" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Credit Note</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .form-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group label.required::after { content: " *"; color: #e74c3c; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .info-box { background: #e8f4f8; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid #3498db; }
+        .items-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .items-table th, .items-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .items-table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .items-table input { width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; }
+        .summary-section { background: #f8f9fa; padding: 1.5rem; border-radius: 4px; margin-top: 1.5rem; }
+        .summary-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1; }
+        .summary-row:last-child { border-bottom: none; font-weight: bold; font-size: 1.1rem; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; margin-right: 1rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn:hover { opacity: 0.9; }
+        .form-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Credit Note</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="form-card">
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Create Credit Note</h2>
+            
+            <form>
+                <div class="form-group">
+                    <label class="required">Invoice</label>
+                    <select id="invoiceSelect" onchange="loadInvoiceDetails()">
+                        <option value="">-- Select Invoice --</option>
+                        <option value="1" selected>INV-2024-00001 - ABC Pharmaceuticals Ltd. - ₹15,000.00</option>
+                        <option value="2">INV-2024-00003 - DEF Food Industries - ₹12,000.00</option>
+                        <option value="4">INV-2024-00004 - ABC Pharmaceuticals Ltd. - ₹20,000.00</option>
+                    </select>
+                </div>
+
+                <div class="info-box" id="invoiceInfo">
+                    <strong>Invoice Details:</strong><br>
+                    Invoice Number: INV-2024-00001<br>
+                    Invoice Date: 2024-01-15<br>
+                    Party: ABC Pharmaceuticals Ltd. (PRT-001)<br>
+                    Invoice Amount: ₹15,000.00<br>
+                    Paid Amount: ₹10,000.00<br>
+                    Outstanding: ₹5,000.00
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Credit Note Date</label>
+                    <input type="date" value="2024-01-17">
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Reason for Credit Note</label>
+                    <select>
+                        <option value="">-- Select Reason --</option>
+                        <option value="cancellation" selected>Service Cancellation</option>
+                        <option value="error">Billing Error</option>
+                        <option value="discount">Additional Discount</option>
+                        <option value="damage">Sample Damage</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Description</label>
+                    <textarea placeholder="Enter detailed reason for credit note...">Test was cancelled due to sample damage. Credit note issued for cancelled test charges.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <h3 style="color: #2c3e50; margin-bottom: 1rem;">Credit Note Items</h3>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>Sample</th>
+                                <th>Test</th>
+                                <th>Original Amount (₹)</th>
+                                <th>Credit Amount (₹)</th>
+                                <th>HSN</th>
+                                <th>Tax (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>SMP-2024-00123</td>
+                                <td>pH Analysis</td>
+                                <td>₹405.00</td>
+                                <td><input type="number" step="0.01" value="405.00"></td>
+                                <td>90278000</td>
+                                <td>₹72.90</td>
+                            </tr>
+                            <tr>
+                                <td>SMP-2024-00123</td>
+                                <td>Moisture Content</td>
+                                <td>₹360.00</td>
+                                <td><input type="number" step="0.01" value="0.00"></td>
+                                <td>90278000</td>
+                                <td>₹0.00</td>
+                            </tr>
+                            <tr>
+                                <td>SMP-2024-00124</td>
+                                <td>Heavy Metals Analysis</td>
+                                <td>₹1,080.00</td>
+                                <td><input type="number" step="0.01" value="0.00"></td>
+                                <td>90278000</td>
+                                <td>₹0.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="summary-section">
+                    <h3 style="color: #2c3e50; margin-bottom: 1rem;">Credit Note Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹405.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (18%):</span>
+                        <span id="tax">₹72.90</span>
+                    </div>
+                    <div class="summary-row">
+                        <span><strong>Total Credit Amount:</strong></span>
+                        <span><strong id="total">₹477.90</strong></span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Save Credit Note</button>
+                    <button type="button" class="btn btn-primary" onclick="generateCreditNote()">Generate Credit Note</button>
+                    <a href="invoice-list.html" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function loadInvoiceDetails() {
+            const invoiceId = document.getElementById('invoiceSelect').value;
+            // Load invoice details
+            // This would normally fetch from backend
+        }
+
+        function generateCreditNote() {
+            if (confirm('Generate credit note? This will reduce the invoice outstanding amount.')) {
+                alert('Credit note generated: CN-2024-00001');
+                window.location.href = 'invoice-list.html';
+            }
+        }
+    </script>
+</body>
+</html>
+

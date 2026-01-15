@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Discount Management</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1400px; margin: 2rem auto; padding: 0 2rem; }
+        .section { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .section h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; }
+        .filters { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .filter-group { display: flex; flex-direction: column; }
+        .filter-group label { font-size: 0.9rem; color: #7f8c8d; margin-bottom: 0.25rem; }
+        .filter-group select, .filter-group input { padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th, .table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .table tr:hover { background: #f8f9fa; }
+        .badge { padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+        .badge-active { background: #27ae60; color: white; }
+        .badge-inactive { background: #95a5a6; color: white; }
+        .badge-percentage { background: #3498db; color: white; }
+        .badge-amount { background: #9b59b6; color: white; }
+        .btn { padding: 0.5rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.9rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Discount Management</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <h2>Discount Rules</h2>
+                <a href="discount-create.html" class="btn btn-success">+ New Discount</a>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Type</label>
+                    <select>
+                        <option value="">All Types</option>
+                        <option value="percentage">Percentage</option>
+                        <option value="amount">Fixed Amount</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select>
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Applicable To</label>
+                    <select>
+                        <option value="">All</option>
+                        <option value="party">Party</option>
+                        <option value="test">Test</option>
+                        <option value="category">Category</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Effective Date</label>
+                    <input type="date" value="2024-01-01">
+                </div>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Discount Name</th>
+                        <th>Type</th>
+                        <th>Value</th>
+                        <th>Applicable To</th>
+                        <th>Effective From</th>
+                        <th>Effective To</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>DISC-001</strong></td>
+                        <td>Volume Discount - 10%</td>
+                        <td><span class="badge badge-percentage">Percentage</span></td>
+                        <td>10%</td>
+                        <td>ABC Pharmaceuticals Ltd.</td>
+                        <td>2024-01-01</td>
+                        <td>2024-12-31</td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td>
+                            <a href="discount-create.html?id=1" class="btn btn-primary">Edit</a>
+                            <a href="#" class="btn btn-primary" onclick="alert('Test calculation'); return false;">Test</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>DISC-002</strong></td>
+                        <td>Chemical Tests - 5%</td>
+                        <td><span class="badge badge-percentage">Percentage</span></td>
+                        <td>5%</td>
+                        <td>Chemical Analysis Category</td>
+                        <td>2024-01-01</td>
+                        <td>-</td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td>
+                            <a href="discount-create.html?id=2" class="btn btn-primary">Edit</a>
+                            <a href="#" class="btn btn-primary" onclick="alert('Test calculation'); return false;">Test</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>DISC-003</strong></td>
+                        <td>Early Payment - ₹500</td>
+                        <td><span class="badge badge-amount">Fixed Amount</span></td>
+                        <td>₹500.00</td>
+                        <td>All Parties</td>
+                        <td>2024-01-01</td>
+                        <td>2024-03-31</td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td>
+                            <a href="discount-create.html?id=3" class="btn btn-primary">Edit</a>
+                            <a href="#" class="btn btn-primary" onclick="alert('Test calculation'); return false;">Test</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>DISC-004</strong></td>
+                        <td>Bulk Order Discount</td>
+                        <td><span class="badge badge-percentage">Percentage</span></td>
+                        <td>15%</td>
+                        <td>Minimum 10 tests</td>
+                        <td>2024-01-01</td>
+                        <td>-</td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td>
+                            <a href="discount-create.html?id=4" class="btn btn-primary">Edit</a>
+                            <a href="#" class="btn btn-primary" onclick="alert('Test calculation'); return false;">Test</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+

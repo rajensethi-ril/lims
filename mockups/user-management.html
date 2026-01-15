@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - User Management</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1400px; margin: 2rem auto; padding: 0 2rem; }
+        .section { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .section h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; }
+        .filters { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .filter-group { display: flex; flex-direction: column; }
+        .filter-group label { font-size: 0.9rem; color: #7f8c8d; margin-bottom: 0.25rem; }
+        .filter-group select, .filter-group input { padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th, .table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .table tr:hover { background: #f8f9fa; }
+        .badge { padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+        .badge-active { background: #27ae60; color: white; }
+        .badge-inactive { background: #95a5a6; color: white; }
+        .badge-locked { background: #e74c3c; color: white; }
+        .role-badge { background: #3498db; color: white; padding: 0.2rem 0.5rem; border-radius: 8px; font-size: 0.75rem; margin-right: 0.25rem; }
+        .btn { padding: 0.5rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.9rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - User Management</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <h2>Users</h2>
+                <a href="#" class="btn btn-success">+ Add User</a>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select>
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Role</label>
+                    <select>
+                        <option value="">All Roles</option>
+                        <option value="admin">Administrator</option>
+                        <option value="manager">Lab Manager</option>
+                        <option value="technician">Technician</option>
+                        <option value="reviewer">Reviewer</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Search</label>
+                    <input type="text" placeholder="Name, email, username...">
+                </div>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Roles</th>
+                        <th>Status</th>
+                        <th>Last Login</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>rajesh.kumar</strong></td>
+                        <td>Dr. Rajesh Kumar</td>
+                        <td>rajesh.kumar@lims.com</td>
+                        <td>Laboratory</td>
+                        <td>
+                            <span class="role-badge">Lab Manager</span>
+                            <span class="role-badge">Reviewer</span>
+                        </td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td>2024-01-16 09:15</td>
+                        <td><a href="#" class="btn btn-primary">Edit</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>priya.sharma</strong></td>
+                        <td>Dr. Priya Sharma</td>
+                        <td>priya.sharma@lims.com</td>
+                        <td>Quality Control</td>
+                        <td>
+                            <span class="role-badge">Reviewer</span>
+                            <span class="role-badge">Quality Manager</span>
+                        </td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td>2024-01-16 08:30</td>
+                        <td><a href="#" class="btn btn-primary">Edit</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>tech.a</strong></td>
+                        <td>Technician A</td>
+                        <td>tech.a@lims.com</td>
+                        <td>Laboratory</td>
+                        <td>
+                            <span class="role-badge">Technician</span>
+                        </td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td>2024-01-16 10:00</td>
+                        <td><a href="#" class="btn btn-primary">Edit</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>tech.b</strong></td>
+                        <td>Technician B</td>
+                        <td>tech.b@lims.com</td>
+                        <td>Laboratory</td>
+                        <td>
+                            <span class="role-badge">Technician</span>
+                        </td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td>2024-01-16 09:45</td>
+                        <td><a href="#" class="btn btn-primary">Edit</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>tech.c</strong></td>
+                        <td>Technician C</td>
+                        <td>tech.c@lims.com</td>
+                        <td>Laboratory</td>
+                        <td>
+                            <span class="role-badge">Technician</span>
+                        </td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td>2024-01-15 16:20</td>
+                        <td><a href="#" class="btn btn-primary">Edit</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>admin</strong></td>
+                        <td>System Administrator</td>
+                        <td>admin@lims.com</td>
+                        <td>IT</td>
+                        <td>
+                            <span class="role-badge">Administrator</span>
+                        </td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td>2024-01-16 07:00</td>
+                        <td><a href="#" class="btn btn-primary">Edit</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Roles & Permissions</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Role Name</th>
+                        <th>Description</th>
+                        <th>Users Count</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Administrator</strong></td>
+                        <td>Full system access and configuration</td>
+                        <td>1</td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td><a href="#" class="btn btn-primary">Manage</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lab Manager</strong></td>
+                        <td>Lab operations management, sample and test management</td>
+                        <td>1</td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td><a href="#" class="btn btn-primary">Manage</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reviewer</strong></td>
+                        <td>Result review and approval</td>
+                        <td>2</td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td><a href="#" class="btn btn-primary">Manage</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Technician</strong></td>
+                        <td>Test execution and result entry</td>
+                        <td>3</td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td><a href="#" class="btn btn-primary">Manage</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quality Manager</strong></td>
+                        <td>Quality control and compliance management</td>
+                        <td>1</td>
+                        <td><span class="badge badge-active">Active</span></td>
+                        <td><a href="#" class="btn btn-primary">Manage</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+

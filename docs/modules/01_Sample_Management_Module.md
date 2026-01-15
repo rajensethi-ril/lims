@@ -31,8 +31,10 @@ This module covers:
 - Sample registration and receipt
 - Sample tracking and status management
 - Sample storage and location management
+- Sample preparation and processing
 - Chain of custody maintenance
 - Sample dispatch and logistics
+- Sample disposal and archiving
 - Sample history and audit trail
 
 ### 1.3 Key Features
@@ -40,6 +42,11 @@ This module covers:
 - Bulk sample registration
 - Real-time status tracking
 - Storage location management
+- Sample preparation and processing tracking
+- Preparation workflow with SOP integration
+- Sample disposal workflow with authorization
+- Sample archiving with retention management
+- Auto-archival based on retention rules
 - Dispatch document generation
 - E-Way Bill integration for dispatch
 
@@ -89,10 +96,13 @@ This module covers:
 #### 2.1.4 Sample Status Management
 **FR-SM-005**: System shall track sample status with following states:
 - **Received**: Sample received in lab
+- **Prepared**: Sample preparation completed
 - **In Progress**: Testing in progress
 - **Completed**: All tests completed
 - **Approved**: Results approved
 - **Dispatched**: Sample dispatched to customer
+- **Archived**: Sample archived for retention
+- **Disposed**: Sample disposed
 - **Rejected**: Sample rejected (with reason)
 - **On Hold**: Sample testing on hold
 - **Cancelled**: Sample cancelled
@@ -243,6 +253,126 @@ This module covers:
 - Update sample status to "Rejected"
 - Prevent test assignment to rejected samples
 
+### 2.8 Sample Preparation and Processing
+
+#### 2.8.1 Preparation Workflow
+**FR-SM-022**: System shall support sample preparation tracking:
+- **Preparation Required**: Flag indicating if preparation is needed
+- **Preparation SOP**: Reference to Standard Operating Procedure
+- **Preparation Steps**: Checklist of preparation steps
+- **Preparation Date/Time**: When preparation was performed
+- **Prepared By**: User who performed preparation
+- **Preparation Status**: Not Started, In Progress, Completed, Failed
+
+#### 2.8.2 Preparation Steps Management
+**FR-SM-023**: System shall track preparation steps:
+- **Step Sequence**: Order of preparation steps
+- **Step Description**: Description of each step
+- **Step Status**: Completed, Pending, Skipped
+- **Step Duration**: Time taken for each step
+- **Step Validation**: Validation checkpoints
+- **Step Remarks**: Notes for each step
+
+#### 2.8.3 Preparation Equipment and Reagents
+**FR-SM-024**: System shall track preparation resources:
+- **Equipment Used**: Equipment used in preparation
+- **Reagents/Consumables**: Reagents and consumables used
+- **Batch Numbers**: Batch numbers of reagents (if applicable)
+- **Expiry Dates**: Expiry dates of reagents
+- **Quantities Used**: Quantities of reagents/consumables used
+
+#### 2.8.4 Preparation Conditions
+**FR-SM-025**: System shall record preparation conditions:
+- **Temperature**: Temperature during preparation
+- **Humidity**: Humidity during preparation (if applicable)
+- **Time**: Preparation time/duration
+- **Other Conditions**: Any other relevant conditions
+- **Condition Monitoring**: Continuous monitoring (if sensors available)
+
+#### 2.8.5 Preparation Validation
+**FR-SM-026**: System shall validate preparation:
+- **Preparation Checklist**: Verify all steps completed
+- **Quality Checks**: Quality validation checks
+- **Preparation Approval**: Approval before proceeding to testing
+- **Preparation Failure Handling**: Handle preparation failures
+- **Re-preparation**: Allow re-preparation if needed
+
+#### 2.8.6 Preparation-to-Test Linkage
+**FR-SM-027**: System shall link preparation to tests:
+- **Prepared Sample Batch ID**: Batch identifier for prepared samples
+- **Preparation-to-Test Link**: Link prepared sample to test assignments
+- **Preparation History**: Complete preparation history per sample
+- **Preparation Traceability**: Full traceability from preparation to results
+
+### 2.9 Sample Disposal and Archiving
+
+#### 2.9.1 Disposal Workflow
+**FR-SM-028**: System shall support sample disposal:
+- **Disposal Request**: Create disposal request
+- **Disposal Authorization**: Authorization workflow for disposal
+- **Disposal Method**: Select disposal method (Incinerate, Autoclave, Chemical Treatment, Return to Customer, Other)
+- **Disposal Date/Time**: When disposal was performed
+- **Disposed By**: User who performed disposal
+- **Disposal Certificate**: Generate disposal certificate/documentation
+- **Disposal Documentation**: Upload disposal documentation
+- **Update Status**: Update sample status to "Disposed"
+
+#### 2.9.2 Disposal Methods
+**FR-SM-029**: System shall support multiple disposal methods:
+- **Incinerate**: High-temperature incineration
+- **Autoclave**: Steam sterilization
+- **Chemical Treatment**: Chemical decontamination
+- **Return to Customer**: Return sample to customer
+- **Hazardous Waste Disposal**: Special handling for hazardous samples
+- **Other**: Custom disposal method with description
+
+#### 2.9.3 Disposal Authorization
+**FR-SM-030**: System shall require disposal authorization:
+- **Authorization Levels**: Different authorization levels based on sample type
+- **Authorized By**: User who authorized disposal
+- **Authorization Date**: Date of authorization
+- **Authorization Reason**: Reason for disposal
+- **Authorization Workflow**: Multi-level approval if required
+
+#### 2.9.4 Archiving Workflow
+**FR-SM-031**: System shall support sample archiving:
+- **Archive Criteria**: Criteria for archiving (retention period, regulatory requirements)
+- **Archive Request**: Create archive request
+- **Archive Location**: Physical or digital archive location
+- **Archive Date**: Date when sample was archived
+- **Archived By**: User who archived the sample
+- **Archive Status**: Track archive status
+- **Update Status**: Update sample status to "Archived"
+
+#### 2.9.5 Retention Management
+**FR-SM-032**: System shall manage retention periods:
+- **Retention Period**: Retention period by sample type
+- **Regulatory Requirements**: Regulatory retention requirements
+- **Retention Start Date**: When retention period starts
+- **Retention Expiry Date**: Calculated expiry date
+- **Retention Alerts**: Alerts before retention expiry
+- **Auto-Archival**: Automatic archival on retention expiry
+- **Retention Extension**: Allow extension of retention period if needed
+
+#### 2.9.6 Archive Retrieval
+**FR-SM-033**: System shall support archive retrieval:
+- **Retrieval Request**: Request to retrieve archived sample
+- **Retrieval Authorization**: Authorization for retrieval
+- **Retrieval Date**: Date when sample was retrieved
+- **Retrieved By**: User who retrieved the sample
+- **Retrieval Reason**: Reason for retrieval
+- **Retrieval Tracking**: Track retrieved samples
+- **Re-archive**: Re-archive after retrieval if needed
+
+#### 2.9.7 Disposal and Archive Documentation
+**FR-SM-034**: System shall maintain disposal and archive documentation:
+- **Disposal Certificate**: Generate disposal certificate
+- **Archive Certificate**: Generate archive certificate
+- **Document Upload**: Upload disposal/archive documents
+- **Document Storage**: Store documents with sample record
+- **Document Retrieval**: Retrieve disposal/archive documents
+- **Compliance Reporting**: Generate compliance reports
+
 ---
 
 ## 3. User Stories
@@ -289,6 +419,45 @@ This module covers:
 - Dispatch documents are generated
 - E-Way Bill is auto-generated
 - Sample status is updated
+
+### US-SM-005: Sample Preparation
+**As a** Lab Technician  
+**I want to** track sample preparation steps  
+**So that** preparation is properly documented and validated
+
+**Acceptance Criteria:**
+- Preparation steps are tracked
+- Preparation SOP is referenced
+- Equipment and reagents are recorded
+- Preparation conditions are logged
+- Preparation validation is performed
+- Sample status is updated to "Prepared"
+
+### US-SM-006: Sample Disposal
+**As a** Lab Manager  
+**I want to** dispose of samples with proper authorization  
+**So that** samples are disposed according to regulations
+
+**Acceptance Criteria:**
+- Disposal request is created
+- Disposal is authorized
+- Disposal method is selected
+- Disposal certificate is generated
+- Sample status is updated to "Disposed"
+- Disposal is documented
+
+### US-SM-007: Sample Archiving
+**As a** Lab Manager  
+**I want to** archive samples based on retention requirements  
+**So that** samples are retained for regulatory compliance
+
+**Acceptance Criteria:**
+- Archive criteria are met
+- Archive location is recorded
+- Retention period is tracked
+- Auto-archival alerts are generated
+- Sample status is updated to "Archived"
+- Archive retrieval is supported
 
 ---
 
@@ -436,6 +605,141 @@ CREATE TABLE units (
 );
 ```
 
+### 4.8 Sample Preparation Table
+```sql
+CREATE TABLE sample_preparations (
+    preparation_id BIGSERIAL PRIMARY KEY,
+    sample_id BIGINT REFERENCES samples(sample_id) ON DELETE CASCADE,
+    sop_reference VARCHAR(100),
+    preparation_date TIMESTAMP,
+    prepared_by BIGINT REFERENCES users(user_id),
+    preparation_status VARCHAR(20) DEFAULT 'Not Started',
+    preparation_batch_id VARCHAR(50),
+    temperature DECIMAL(5,2),
+    humidity DECIMAL(5,2),
+    preparation_duration_minutes INTEGER,
+    validation_status VARCHAR(20),
+    validated_by BIGINT REFERENCES users(user_id),
+    validated_date TIMESTAMP,
+    remarks TEXT,
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    modified_date TIMESTAMP
+);
+
+CREATE INDEX idx_sample_preparations_sample ON sample_preparations(sample_id);
+CREATE INDEX idx_sample_preparations_status ON sample_preparations(preparation_status);
+```
+
+### 4.9 Sample Preparation Steps Table
+```sql
+CREATE TABLE sample_preparation_steps (
+    step_id BIGSERIAL PRIMARY KEY,
+    preparation_id BIGINT REFERENCES sample_preparations(preparation_id) ON DELETE CASCADE,
+    step_sequence INTEGER NOT NULL,
+    step_description TEXT NOT NULL,
+    step_status VARCHAR(20) DEFAULT 'Pending',
+    step_duration_minutes INTEGER,
+    step_validation BOOLEAN DEFAULT FALSE,
+    step_remarks TEXT,
+    completed_date TIMESTAMP,
+    completed_by BIGINT REFERENCES users(user_id)
+);
+
+CREATE INDEX idx_prep_steps_preparation ON sample_preparation_steps(preparation_id);
+```
+
+### 4.10 Sample Preparation Equipment Table
+```sql
+CREATE TABLE sample_preparation_equipment (
+    id BIGSERIAL PRIMARY KEY,
+    preparation_id BIGINT REFERENCES sample_preparations(preparation_id) ON DELETE CASCADE,
+    equipment_id BIGINT REFERENCES equipment(equipment_id),
+    equipment_name VARCHAR(200),
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_prep_equipment_preparation ON sample_preparation_equipment(preparation_id);
+```
+
+### 4.11 Sample Preparation Reagents Table
+```sql
+CREATE TABLE sample_preparation_reagents (
+    id BIGSERIAL PRIMARY KEY,
+    preparation_id BIGINT REFERENCES sample_preparations(preparation_id) ON DELETE CASCADE,
+    reagent_name VARCHAR(200) NOT NULL,
+    batch_number VARCHAR(50),
+    expiry_date DATE,
+    quantity_used DECIMAL(10,3),
+    unit VARCHAR(20),
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_prep_reagents_preparation ON sample_preparation_reagents(preparation_id);
+```
+
+### 4.12 Sample Disposal Table
+```sql
+CREATE TABLE sample_disposals (
+    disposal_id BIGSERIAL PRIMARY KEY,
+    sample_id BIGINT REFERENCES samples(sample_id) ON DELETE CASCADE,
+    disposal_method VARCHAR(50) NOT NULL,
+    disposal_date TIMESTAMP NOT NULL,
+    disposed_by BIGINT REFERENCES users(user_id),
+    authorized_by BIGINT REFERENCES users(user_id),
+    authorization_date TIMESTAMP,
+    disposal_reason TEXT,
+    disposal_certificate_path VARCHAR(500),
+    disposal_document_path VARCHAR(500),
+    remarks TEXT,
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_sample_disposals_sample ON sample_disposals(sample_id);
+CREATE INDEX idx_sample_disposals_date ON sample_disposals(disposal_date);
+```
+
+### 4.13 Sample Archiving Table
+```sql
+CREATE TABLE sample_archives (
+    archive_id BIGSERIAL PRIMARY KEY,
+    sample_id BIGINT REFERENCES samples(sample_id) ON DELETE CASCADE,
+    archive_location VARCHAR(200) NOT NULL,
+    archive_type VARCHAR(20) DEFAULT 'Physical',
+    archive_date TIMESTAMP NOT NULL,
+    archived_by BIGINT REFERENCES users(user_id),
+    retention_period_days INTEGER,
+    retention_start_date DATE,
+    retention_expiry_date DATE,
+    auto_archived BOOLEAN DEFAULT FALSE,
+    archive_certificate_path VARCHAR(500),
+    remarks TEXT,
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_sample_archives_sample ON sample_archives(sample_id);
+CREATE INDEX idx_sample_archives_expiry ON sample_archives(retention_expiry_date);
+```
+
+### 4.14 Sample Archive Retrieval Table
+```sql
+CREATE TABLE sample_archive_retrievals (
+    retrieval_id BIGSERIAL PRIMARY KEY,
+    archive_id BIGINT REFERENCES sample_archives(archive_id) ON DELETE CASCADE,
+    sample_id BIGINT REFERENCES samples(sample_id),
+    retrieval_date TIMESTAMP NOT NULL,
+    retrieved_by BIGINT REFERENCES users(user_id),
+    authorized_by BIGINT REFERENCES users(user_id),
+    retrieval_reason TEXT NOT NULL,
+    re_archived BOOLEAN DEFAULT FALSE,
+    re_archive_date TIMESTAMP,
+    remarks TEXT,
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_retrievals_archive ON sample_archive_retrievals(archive_id);
+CREATE INDEX idx_retrievals_sample ON sample_archive_retrievals(sample_id);
+```
+
 ---
 
 ## 5. User Interface Requirements
@@ -498,21 +802,103 @@ CREATE TABLE units (
 
 **Tabs:**
 1. **Overview**: Basic information, status, location
-2. **Tests**: Assigned tests and their status
-3. **Documents**: Uploaded documents
-4. **History**: Complete audit trail
+2. **Preparation**: Preparation steps and details
+3. **Tests**: Assigned tests and their status
+4. **Documents**: Uploaded documents
 5. **Storage**: Storage history
 6. **Dispatch**: Dispatch information
+7. **Archive/Disposal**: Archive and disposal information
+8. **History**: Complete audit trail
 
 **Actions:**
 - Edit: Edit sample details (if allowed)
 - Change Status: Change sample status
 - Transfer: Transfer to another location
+- Prepare: Start sample preparation
 - Assign Tests: Assign tests to sample
 - Dispatch: Prepare for dispatch
+- Archive: Archive sample
+- Dispose: Dispose sample
 - Print: Print sample details
 
-### 5.4 Bulk Import Screen
+### 5.4 Sample Preparation Screen
+
+**Layout:**
+- Sample information (read-only)
+- Preparation SOP selection
+- Preparation steps checklist
+- Equipment and reagents section
+- Preparation conditions
+- Validation section
+
+**Fields:**
+- SOP Reference: Dropdown selection
+- Preparation Date/Time: Date-time picker
+- Preparation Steps: Checklist with status
+- Equipment Used: Multi-select from equipment master
+- Reagents Used: Table with batch numbers, expiry dates
+- Temperature: Number input
+- Humidity: Number input
+- Preparation Duration: Number input (minutes)
+- Validation: Checkbox with validation checklist
+
+**Actions:**
+- Save Draft: Save preparation without validation
+- Validate: Validate preparation
+- Complete: Mark preparation as complete
+- Cancel: Cancel preparation
+
+### 5.5 Sample Disposal Screen
+
+**Layout:**
+- Sample information (read-only)
+- Disposal request form
+- Authorization section
+- Disposal execution section
+- Documentation section
+
+**Fields:**
+- Disposal Method: Dropdown (Incinerate, Autoclave, Chemical, Return to Customer, Other)
+- Disposal Reason: Text area (required)
+- Disposal Date/Time: Date-time picker
+- Disposal Certificate: File upload
+- Disposal Documentation: File upload
+- Remarks: Text area
+
+**Actions:**
+- Request Disposal: Create disposal request
+- Authorize: Authorize disposal (if authorized user)
+- Execute Disposal: Record disposal execution
+- Generate Certificate: Generate disposal certificate
+- Cancel: Cancel disposal request
+
+### 5.6 Sample Archiving Screen
+
+**Layout:**
+- Sample information (read-only)
+- Archive criteria display
+- Archive form
+- Retention information
+- Archive retrieval section
+
+**Fields:**
+- Archive Location: Text input (required)
+- Archive Type: Dropdown (Physical, Digital)
+- Archive Date: Date picker
+- Retention Period: Number input (days)
+- Retention Start Date: Date picker
+- Retention Expiry Date: Date picker (auto-calculated)
+- Archive Certificate: File upload
+- Remarks: Text area
+
+**Actions:**
+- Archive: Archive sample
+- Retrieve: Retrieve archived sample
+- Generate Certificate: Generate archive certificate
+- Extend Retention: Extend retention period
+- Cancel: Cancel archive request
+
+### 5.7 Bulk Import Screen
 
 **Layout:**
 - Upload section: File upload button
@@ -539,13 +925,16 @@ CREATE TABLE units (
 
 ### BR-SM-002: Status Transitions
 Allowed transitions:
-- Received → In Progress, On Hold, Rejected, Cancelled
+- Received → Prepared, On Hold, Rejected, Cancelled
+- Prepared → In Progress, On Hold, Rejected, Cancelled
 - In Progress → Completed, On Hold, Rejected
 - Completed → Approved, Rejected
-- Approved → Dispatched
-- On Hold → In Progress, Rejected, Cancelled
-- Rejected → (No further transitions)
-- Dispatched → (No further transitions)
+- Approved → Dispatched, Archived
+- Dispatched → Archived, Disposed
+- On Hold → Prepared, In Progress, Rejected, Cancelled
+- Archived → Retrieved (for testing), Disposed
+- Rejected → Disposed, Cancelled
+- Disposed → (No further transitions)
 - Cancelled → (No further transitions)
 
 ### BR-SM-003: Dispatch Validation
@@ -562,6 +951,30 @@ Allowed transitions:
 ### BR-SM-005: Sample Retention
 - Samples cannot be deleted, only marked as inactive
 - Sample data must be retained for minimum 7 years (regulatory requirement)
+- Retention period varies by sample type and regulatory requirements
+- Auto-archival alerts generated 30 days before retention expiry
+- Archived samples can be retrieved for testing if needed
+
+### BR-SM-006: Sample Preparation
+- Preparation must be completed before test assignment (if required)
+- Preparation steps must follow SOP
+- Preparation validation required before proceeding to testing
+- Preparation equipment must be calibrated
+- Preparation reagents must be within expiry date
+
+### BR-SM-007: Sample Disposal
+- Disposal requires authorization based on sample type
+- Disposal method must be appropriate for sample type
+- Disposal certificate must be generated
+- Disposal must be documented
+- Disposed samples cannot be retrieved
+
+### BR-SM-008: Sample Archiving
+- Archiving based on retention period or regulatory requirements
+- Archive location must be recorded
+- Archived samples can be retrieved with authorization
+- Auto-archival on retention expiry (if configured)
+- Archive retrieval must be tracked
 
 ---
 
@@ -622,6 +1035,103 @@ Allowed transitions:
 10. System creates samples in batch
 11. System generates barcodes for all samples
 12. System displays success message with count
+```
+
+### 7.4 Sample Preparation Workflow
+```
+1. User selects sample for preparation
+2. System checks if preparation is required
+3. User selects preparation SOP
+4. System displays preparation steps checklist
+5. User performs preparation steps:
+   - Mark steps as completed
+   - Record equipment used
+   - Record reagents/consumables used
+   - Record preparation conditions
+6. User validates preparation:
+   - Complete all required steps
+   - Verify equipment calibration
+   - Verify reagent expiry dates
+   - Perform quality checks
+7. User submits preparation for validation
+8. System validates preparation:
+   - All steps completed
+   - Equipment calibrated
+   - Reagents within expiry
+9. If validation passes:
+   - System updates sample status to "Prepared"
+   - System creates preparation record
+   - System creates audit log
+10. If validation fails:
+   - System shows validation errors
+   - User corrects and re-submits
+```
+
+### 7.5 Sample Disposal Workflow
+```
+1. User selects sample for disposal
+2. System validates sample can be disposed:
+   - Sample is not in active testing
+   - All tests completed (if applicable)
+3. User creates disposal request:
+   - Select disposal method
+   - Enter disposal reason
+   - Upload disposal documentation (if required)
+4. System routes for authorization:
+   - Check authorization level required
+   - Route to authorized user
+5. Authorized user reviews and approves/rejects
+6. If approved:
+   - System generates disposal certificate
+   - User performs disposal
+   - User records disposal date/time
+   - User uploads disposal documentation
+   - System updates sample status to "Disposed"
+   - System creates disposal record
+   - System creates audit log
+7. If rejected:
+   - System notifies requester
+   - Disposal request is cancelled
+```
+
+### 7.6 Sample Archiving Workflow
+```
+1. System checks retention criteria:
+   - Retention period expired
+   - Regulatory requirement met
+   - Manual archive request
+2. If auto-archival:
+   - System generates archive alert (30 days before)
+   - System creates archive request
+3. If manual archival:
+   - User creates archive request
+   - User selects archive location
+4. User/System archives sample:
+   - Record archive location
+   - Record archive date
+   - Calculate retention expiry date
+   - Generate archive certificate
+5. System updates sample status to "Archived"
+6. System creates archive record
+7. System creates audit log
+8. System schedules retention expiry alerts
+```
+
+### 7.7 Archive Retrieval Workflow
+```
+1. User requests archive retrieval
+2. User enters retrieval reason
+3. System routes for authorization (if required)
+4. Authorized user approves/rejects
+5. If approved:
+   - User retrieves sample from archive
+   - User records retrieval date/time
+   - System creates retrieval record
+   - System updates archive status
+   - System creates audit log
+6. After use, user can re-archive sample:
+   - System creates new archive record
+   - System updates sample status back to "Archived"
 ```
 
 ---

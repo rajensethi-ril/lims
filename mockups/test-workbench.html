@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Test Workbench</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1400px; margin: 2rem auto; padding: 0 2rem; }
+        .section { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .section h2 { color: #2c3e50; margin-bottom: 1rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; }
+        .filters { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .filter-group { display: flex; flex-direction: column; }
+        .filter-group label { font-size: 0.9rem; color: #7f8c8d; margin-bottom: 0.25rem; }
+        .filter-group select { padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th, .table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .table tr:hover { background: #f8f9fa; }
+        .badge { padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+        .badge-pending { background: #95a5a6; color: white; }
+        .badge-progress { background: #f39c12; color: white; }
+        .badge-completed { background: #27ae60; color: white; }
+        .badge-review { background: #3498db; color: white; }
+        .btn { padding: 0.5rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.9rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn:hover { opacity: 0.9; }
+        .priority-high { color: #e74c3c; font-weight: 600; }
+        .priority-urgent { color: #e74c3c; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Test Workbench</h1>
+        <div>Welcome, <strong>Technician A</strong> | Technician</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="section">
+            <h2>My Assigned Tests</h2>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select>
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Priority</label>
+                    <select>
+                        <option value="">All Priorities</option>
+                        <option value="normal">Normal</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sample ID</th>
+                        <th>Test Name</th>
+                        <th>Test Code</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Expected Completion</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>SMP-2024-00123</strong></td>
+                        <td>pH Analysis</td>
+                        <td>TST-001</td>
+                        <td class="priority-high">High</td>
+                        <td><span class="badge badge-review">Under Review</span></td>
+                        <td>2024-01-18</td>
+                        <td><a href="result-entry.html?id=123" class="btn btn-primary">View Results</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMP-2024-00124</strong></td>
+                        <td>pH Analysis</td>
+                        <td>TST-001</td>
+                        <td>Normal</td>
+                        <td><span class="badge badge-progress">In Progress</span></td>
+                        <td>2024-01-20</td>
+                        <td><a href="result-entry.html?id=124" class="btn btn-success">Enter Results</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMP-2024-00125</strong></td>
+                        <td>Moisture Content</td>
+                        <td>TST-002</td>
+                        <td>Normal</td>
+                        <td><span class="badge badge-pending">Pending</span></td>
+                        <td>2024-01-19</td>
+                        <td><a href="result-entry.html?id=125" class="btn btn-success">Start Test</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMP-2024-00126</strong></td>
+                        <td>Dissolution Test</td>
+                        <td>TST-003</td>
+                        <td class="priority-urgent">Urgent</td>
+                        <td><span class="badge badge-pending">Pending</span></td>
+                        <td>2024-01-17</td>
+                        <td><a href="result-entry.html?id=126" class="btn btn-success">Start Test</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+

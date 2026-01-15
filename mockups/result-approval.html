@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Result Approval</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .form-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .info-section { background: #f8f9fa; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; }
+        .info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 0.5rem; }
+        .info-item { font-size: 0.9rem; }
+        .info-item label { color: #7f8c8d; }
+        .info-item .value { font-weight: 600; color: #2c3e50; }
+        .results-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .results-table th, .results-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .results-table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .results-table tr:hover { background: #f8f9fa; }
+        .pass { color: #27ae60; font-weight: 600; }
+        .fail { color: #e74c3c; font-weight: 600; }
+        .validation-info { background: #e8f4f8; padding: 1rem; border-radius: 4px; margin: 1rem 0; border-left: 4px solid #3498db; }
+        .validation-info h4 { color: #2c3e50; margin-bottom: 0.5rem; }
+        .rule-execution { font-size: 0.9rem; color: #7f8c8d; margin-top: 0.25rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; margin-right: 1rem; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn:hover { opacity: 0.9; }
+        .form-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1; }
+        .approval-history { background: #f8f9fa; padding: 1rem; border-radius: 4px; margin-top: 1.5rem; }
+        .approval-history h4 { color: #2c3e50; margin-bottom: 1rem; }
+        .history-item { padding: 0.75rem; border-left: 3px solid #3498db; margin-bottom: 0.75rem; background: white; }
+        .history-item .date { font-size: 0.85rem; color: #7f8c8d; }
+        .history-item .action { font-weight: 600; color: #2c3e50; margin-top: 0.25rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Result Approval</h1>
+        <div>Welcome, <strong>Dr. Priya Sharma</strong> | Reviewer</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="form-card">
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Review and Approve Test Results</h2>
+            
+            <div class="info-section">
+                <div class="info-row">
+                    <div class="info-item">
+                        <label>Sample ID:</label>
+                        <div class="value">SMP-2024-00123</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Test Name:</label>
+                        <div class="value">pH Analysis</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Test Code:</label>
+                        <div class="value">TST-001</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Technician:</label>
+                        <div class="value">Technician A</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Submitted Date:</label>
+                        <div class="value">2024-01-16 10:30 AM</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="validation-info">
+                <h4>🔧 Dynamic Rules Engine - Validation Status</h4>
+                <div class="rule-execution">✓ Rule: pH Range Validation (Chemical) - PASSED</div>
+                <div class="rule-execution">✓ Rule: Cross-Parameter Validation - PASSED</div>
+                <div class="rule-execution">✓ Rule: OOS Detection - No OOS detected</div>
+                <div class="rule-execution">✓ Workflow Rule: Standard Approval Route - Active</div>
+            </div>
+
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Observed Value</th>
+                        <th>Unit</th>
+                        <th>Uncertainty</th>
+                        <th>Specification</th>
+                        <th>Pass/Fail</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>pH Value</strong></td>
+                        <td>7.2</td>
+                        <td>pH</td>
+                        <td>± 0.05</td>
+                        <td>6.5 - 8.5</td>
+                        <td class="pass">✓ Pass</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Temperature</strong></td>
+                        <td>25.0</td>
+                        <td>°C</td>
+                        <td>± 0.5</td>
+                        <td>25 ± 2</td>
+                        <td class="pass">✓ Pass</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-section" style="margin-top: 1.5rem;">
+                <div class="info-row">
+                    <div class="info-item">
+                        <label>Equipment Used:</label>
+                        <div class="value">EQ-005 - pH Meter</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Calibration Status:</label>
+                        <div class="value" style="color: #27ae60;">✓ Calibrated (2024-01-10)</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Test Date:</label>
+                        <div class="value">2024-01-16 14:30</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600;">Remarks:</label>
+                <div style="padding: 1rem; background: #f8f9fa; border-radius: 4px;">Sample tested as per SOP-001. Equipment functioning normally.</div>
+            </div>
+
+            <div class="form-group" style="margin-top: 2rem;">
+                <label>Review Comments</label>
+                <textarea placeholder="Enter your review comments (optional)">Results are within specification. Equipment calibration is valid. Approved for reporting.</textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-success">✓ Approve</button>
+                <button type="button" class="btn btn-danger">✗ Reject</button>
+                <button type="button" class="btn btn-secondary">Request Retest</button>
+                <a href="index.html" class="btn btn-secondary">Cancel</a>
+            </div>
+
+            <div class="approval-history">
+                <h4>Approval History</h4>
+                <div class="history-item">
+                    <div class="date">2024-01-16 10:30 AM</div>
+                    <div class="action">Results submitted by Technician A</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

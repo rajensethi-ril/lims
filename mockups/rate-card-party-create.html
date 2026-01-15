@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Create/Edit Party Rate Card</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1400px; margin: 2rem auto; padding: 0 2rem; }
+        .form-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group label.required::after { content: " *"; color: #e74c3c; }
+        .form-group input, .form-group select { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .rate-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .rate-table th, .rate-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .rate-table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .rate-table input, .rate-table select { width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; margin-right: 1rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-small { padding: 0.5rem 1rem; font-size: 0.9rem; }
+        .btn:hover { opacity: 0.9; }
+        .form-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1; }
+        .info-box { background: #e8f4f8; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid #3498db; }
+        .bulk-actions { background: #f8f9fa; padding: 1rem; border-radius: 4px; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Party Rate Card</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="form-card">
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Create/Edit Party Rate Card</h2>
+            
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required">Party</label>
+                        <select>
+                            <option value="">-- Select Party --</option>
+                            <option value="1" selected>ABC Pharmaceuticals Ltd. (PRT-001)</option>
+                            <option value="2">XYZ Chemicals Pvt. Ltd. (PRT-002)</option>
+                            <option value="3">DEF Food Industries (PRT-003)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Rate Card Name</label>
+                        <input type="text" value="Contract Rate 2024" placeholder="Enter rate card name">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required">Effective From</label>
+                        <input type="date" value="2024-01-01">
+                    </div>
+                    <div class="form-group">
+                        <label>Effective To</label>
+                        <input type="date" value="2024-12-31" placeholder="Leave blank for current rate">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <input type="number" value="1" min="1" placeholder="Lower number = higher priority">
+                        <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Lower number = higher priority (1 is highest)</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Test Category Filter</label>
+                        <select>
+                            <option value="">All Categories</option>
+                            <option value="chemical">Chemical Analysis</option>
+                            <option value="physical">Physical Testing</option>
+                            <option value="microbiological">Microbiological</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select>
+                        <option value="active" selected>Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="bulk-actions">
+                    <h4 style="color: #2c3e50; margin-bottom: 0.5rem;">Bulk Actions</h4>
+                    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-primary btn-small">+ Add Tests</button>
+                        <button type="button" class="btn btn-primary btn-small">Copy from Standard Rates</button>
+                        <button type="button" class="btn btn-primary btn-small">Copy from Another Rate Card</button>
+                        <input type="text" placeholder="Apply % discount to all" style="width: 200px; padding: 0.5rem;">
+                        <button type="button" class="btn btn-success btn-small">Apply Discount</button>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h4 style="color: #2c3e50;">Rate Card Items</h4>
+                        <button type="button" class="btn btn-success btn-small">+ Add Test</button>
+                    </div>
+                    <table class="rate-table">
+                        <thead>
+                            <tr>
+                                <th>Test Code</th>
+                                <th>Test Name</th>
+                                <th>Standard Rate (₹)</th>
+                                <th>Custom Rate (₹)</th>
+                                <th>Effective From</th>
+                                <th>Effective To</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TST-001</td>
+                                <td>pH Analysis</td>
+                                <td>₹500.00</td>
+                                <td><input type="number" step="0.01" value="450.00"></td>
+                                <td><input type="date" value="2024-01-01"></td>
+                                <td><input type="date" value="2024-12-31"></td>
+                                <td><a href="#" style="color: #e74c3c;">Delete</a></td>
+                            </tr>
+                            <tr>
+                                <td>TST-002</td>
+                                <td>Moisture Content</td>
+                                <td>₹400.00</td>
+                                <td><input type="number" step="0.01" value="360.00"></td>
+                                <td><input type="date" value="2024-01-01"></td>
+                                <td><input type="date" value="2024-12-31"></td>
+                                <td><a href="#" style="color: #e74c3c;">Delete</a></td>
+                            </tr>
+                            <tr>
+                                <td>TST-003</td>
+                                <td>Dissolution Test</td>
+                                <td>₹800.00</td>
+                                <td><input type="number" step="0.01" value="720.00"></td>
+                                <td><input type="date" value="2024-01-01"></td>
+                                <td><input type="date" value="2024-12-31"></td>
+                                <td><a href="#" style="color: #e74c3c;">Delete</a></td>
+                            </tr>
+                            <tr>
+                                <td>TST-004</td>
+                                <td>Heavy Metals Analysis</td>
+                                <td>₹1,200.00</td>
+                                <td><input type="number" step="0.01" value="1,080.00"></td>
+                                <td><input type="date" value="2024-01-01"></td>
+                                <td><input type="date" value="2024-12-31"></td>
+                                <td><a href="#" style="color: #e74c3c;">Delete</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Save Rate Card</button>
+                    <button type="button" class="btn btn-primary">Bulk Update</button>
+                    <a href="rate-card-party.html" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

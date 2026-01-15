@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Result Entry</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .form-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .info-section { background: #f8f9fa; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; }
+        .info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 0.5rem; }
+        .info-item { font-size: 0.9rem; }
+        .info-item label { color: #7f8c8d; }
+        .info-item .value { font-weight: 600; color: #2c3e50; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group label.required::after { content: " *"; color: #e74c3c; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .parameter-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 1rem; align-items: end; margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 4px; }
+        .parameter-row input { margin-bottom: 0; }
+        .spec-info { font-size: 0.85rem; color: #7f8c8d; margin-top: 0.25rem; }
+        .validation-message { padding: 0.5rem; border-radius: 4px; margin-top: 0.5rem; font-size: 0.9rem; }
+        .validation-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .validation-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .validation-warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .oos-flag { background: #e74c3c; color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; margin-right: 1rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn:hover { opacity: 0.9; }
+        .form-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1; }
+        .rules-executed { background: #e8f4f8; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid #3498db; }
+        .rules-executed h4 { color: #2c3e50; margin-bottom: 0.5rem; }
+        .rule-item { font-size: 0.9rem; color: #7f8c8d; margin-top: 0.25rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Result Entry</h1>
+        <div>Welcome, <strong>Technician A</strong> | Technician</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="form-card">
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Enter Test Results</h2>
+            
+            <div class="info-section">
+                <div class="info-row">
+                    <div class="info-item">
+                        <label>Sample ID:</label>
+                        <div class="value">SMP-2024-00124</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Test Name:</label>
+                        <div class="value">pH Analysis</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Test Code:</label>
+                        <div class="value">TST-001</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Test Method:</label>
+                        <div class="value">USP &lt;791&gt;</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rules-executed">
+                <h4>🔧 Dynamic Rules Engine - Validation Rules Executed</h4>
+                <div class="rule-item">✓ Rule: pH Range Validation (Chemical) - Active</div>
+                <div class="rule-item">✓ Rule: Cross-Parameter Validation - Active</div>
+                <div class="rule-item">✓ Rule: OOS Detection - Active</div>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label class="required">Parameter: pH Value</label>
+                    <div class="parameter-row">
+                        <div>
+                            <input type="number" step="0.01" value="7.2" placeholder="Enter observed value">
+                            <div class="spec-info">Specification: 6.5 - 8.5 (Chemical Analysis)</div>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem;">Unit</label>
+                            <select>
+                                <option value="pH" selected>pH</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem;">Uncertainty</label>
+                            <input type="number" step="0.001" value="0.05" placeholder="±">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem;">Pass/Fail</label>
+                            <select style="background: #d4edda;">
+                                <option value="pass" selected>Pass</option>
+                                <option value="fail">Fail</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem;">Status</label>
+                            <div class="validation-message validation-success">✓ Valid</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Parameter: Temperature</label>
+                    <div class="parameter-row">
+                        <div>
+                            <input type="number" step="0.1" value="25.0" placeholder="Enter observed value">
+                            <div class="spec-info">Test Condition: 25°C ± 2°C</div>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem;">Unit</label>
+                            <select>
+                                <option value="°C" selected>°C</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem;">Uncertainty</label>
+                            <input type="number" step="0.1" value="0.5" placeholder="±">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem;">Pass/Fail</label>
+                            <select style="background: #d4edda;">
+                                <option value="pass" selected>Pass</option>
+                                <option value="fail">Fail</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem;">Status</label>
+                            <div class="validation-message validation-success">✓ Valid</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Equipment Used</label>
+                    <select>
+                        <option value="">-- Select Equipment --</option>
+                        <option value="EQ-005" selected>EQ-005 - pH Meter (Calibrated: 2024-01-10)</option>
+                        <option value="EQ-006">EQ-006 - pH Meter (Calibrated: 2024-01-05)</option>
+                    </select>
+                </div>
+
+                <div class="rules-executed" style="background: #e8f4f8; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid #3498db;">
+                    <h4 style="color: #2c3e50; margin-bottom: 0.5rem;">🔌 Instrument Integration</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.75rem;">
+                        <div>
+                            <strong>Instrument Type:</strong> pH Meter<br>
+                            <strong>Model:</strong> HANNA HI-2210<br>
+                            <strong>Communication:</strong> USB (Direct Connection)<br>
+                            <strong>Data Format:</strong> CSV
+                        </div>
+                        <div>
+                            <strong>Status:</strong> <span style="color: #27ae60; font-weight: 600;">✓ Connected</span><br>
+                            <strong>Calibration:</strong> Valid (2024-01-10)<br>
+                            <strong>Data Capture:</strong> Real-time<br>
+                            <button type="button" style="margin-top: 0.5rem; padding: 0.5rem 1rem; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer;">Import from Instrument</button>
+                        </div>
+                    </div>
+                    <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #bde0ff;">
+                        <small style="color: #7f8c8d;">💡 Tip: Click "Import from Instrument" to automatically capture results from connected pH Meter. Data will be validated and mapped to test parameters.</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Test Date and Time</label>
+                    <input type="datetime-local" value="2024-01-16T14:30">
+                </div>
+
+                <div class="form-group">
+                    <label>Remarks</label>
+                    <textarea style="min-height: 80px;" placeholder="Any additional remarks or observations">Sample tested as per SOP-001. Equipment functioning normally.</textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary">Save Draft</button>
+                    <button type="submit" class="btn btn-success">Submit for Review</button>
+                    <a href="test-workbench.html" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

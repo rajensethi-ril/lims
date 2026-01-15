@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Invoice View</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 2rem; }
+        .invoice-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .invoice-header { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #ecf0f1; }
+        .invoice-title { font-size: 1.5rem; font-weight: bold; color: #2c3e50; margin-bottom: 1rem; }
+        .invoice-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .invoice-table th, .invoice-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .invoice-table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .summary-section { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .summary-box { background: #f8f9fa; padding: 1rem; border-radius: 4px; }
+        .summary-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1; }
+        .summary-row:last-child { border-bottom: none; font-weight: bold; font-size: 1.1rem; }
+        .badge { padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+        .badge-final { background: #27ae60; color: white; }
+        .badge-paid { background: #27ae60; color: white; }
+        .badge-unpaid { background: #f39c12; color: white; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; margin-right: 1rem; margin-top: 1rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn:hover { opacity: 0.9; }
+        @media print {
+            .header, .nav, .btn { display: none; }
+            .container { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Invoice View</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="invoice-card">
+            <div class="invoice-header">
+                <div>
+                    <div class="invoice-title">INVOICE</div>
+                    <div><strong>Invoice Number:</strong> INV-2024-00001</div>
+                    <div><strong>Invoice Date:</strong> January 15, 2024</div>
+                    <div><strong>Due Date:</strong> January 30, 2024</div>
+                </div>
+                <div style="text-align: right;">
+                    <div><strong>Status:</strong> <span class="badge badge-final">Final</span></div>
+                    <div><strong>Payment Status:</strong> <span class="badge badge-unpaid">Unpaid</span></div>
+                    <div><strong>Outstanding:</strong> ₹5,000.00</div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <div>
+                    <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">Bill To:</h3>
+                    <div>
+                        <strong>ABC Pharmaceuticals Ltd.</strong><br>
+                        PRT-001<br>
+                        123, Industrial Area<br>
+                        Andheri East, Mumbai - 400069<br>
+                        Maharashtra, India<br>
+                        GSTIN: 27AABC1234M1Z5
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">Lab Details:</h3>
+                    <div>
+                        <strong>Quality Testing Laboratory</strong><br>
+                        456, Science Park<br>
+                        Pune - 411001<br>
+                        Maharashtra, India<br>
+                        GSTIN: 27LAB1234M1Z5
+                    </div>
+                </div>
+            </div>
+
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>Sample</th>
+                        <th>Test</th>
+                        <th>HSN</th>
+                        <th>Qty</th>
+                        <th>Rate (₹)</th>
+                        <th>Discount (%)</th>
+                        <th>Amount (₹)</th>
+                        <th>Tax (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>SMP-2024-00123</td>
+                        <td>pH Analysis</td>
+                        <td>90278000</td>
+                        <td>1</td>
+                        <td>450.00</td>
+                        <td>10%</td>
+                        <td>405.00</td>
+                        <td>72.90</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>SMP-2024-00123</td>
+                        <td>Moisture Content</td>
+                        <td>90278000</td>
+                        <td>1</td>
+                        <td>360.00</td>
+                        <td>0%</td>
+                        <td>360.00</td>
+                        <td>64.80</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>SMP-2024-00124</td>
+                        <td>Heavy Metals Analysis</td>
+                        <td>90278000</td>
+                        <td>1</td>
+                        <td>1,080.00</td>
+                        <td>0%</td>
+                        <td>1,080.00</td>
+                        <td>194.40</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="summary-section">
+                <div></div>
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>₹1,845.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Total Discount:</span>
+                        <span>₹45.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxable Amount:</span>
+                        <span>₹1,800.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>CGST (9%):</span>
+                        <span>₹162.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>SGST (9%):</span>
+                        <span>₹162.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Total Tax:</span>
+                        <span>₹324.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>TDS (10%):</span>
+                        <span>₹180.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span><strong>Total Amount:</strong></span>
+                        <span><strong>₹1,944.00</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ecf0f1;">
+                <h3 style="color: #2c3e50; margin-bottom: 1rem;">Payment History</h3>
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Payment Number</th>
+                            <th>Amount (₹)</th>
+                            <th>Mode</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2024-01-16</td>
+                            <td>PAY-2024-00001</td>
+                            <td>₹10,000.00</td>
+                            <td>Bank Transfer</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <a href="#" class="btn btn-primary" onclick="window.print(); return false;">Print</a>
+                <a href="#" class="btn btn-primary" onclick="alert('Email invoice'); return false;">Email</a>
+                <a href="#" class="btn btn-primary" onclick="alert('Download PDF'); return false;">Download PDF</a>
+                <a href="payment-entry.html?invoice=1" class="btn btn-success">Record Payment</a>
+                <a href="credit-note-create.html?invoice=1" class="btn btn-primary">Generate Credit Note</a>
+                <a href="invoice-list.html" class="btn btn-primary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

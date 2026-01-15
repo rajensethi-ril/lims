@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Create/Edit Standard Rate</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 2rem; }
+        .form-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group label.required::after { content: " *"; color: #e74c3c; }
+        .form-group input, .form-group select { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .history-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .history-table th, .history-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .history-table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; margin-right: 1rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-warning { background: #f39c12; color: white; }
+        .btn:hover { opacity: 0.9; }
+        .form-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1; }
+        .info-box { background: #e8f4f8; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid #3498db; }
+        .approval-section { background: #fff3cd; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid #f39c12; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Standard Rate Card</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="form-card">
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Create/Edit Standard Rate</h2>
+            
+            <form>
+                <div class="form-group">
+                    <label class="required">Test</label>
+                    <select>
+                        <option value="">-- Select Test --</option>
+                        <option value="1" selected>TST-001 - pH Analysis</option>
+                        <option value="2">TST-002 - Moisture Content</option>
+                        <option value="3">TST-003 - Dissolution Test</option>
+                        <option value="4">TST-004 - Heavy Metals Analysis</option>
+                        <option value="5">TST-005 - Assay by HPLC</option>
+                        <option value="6">TST-006 - Acidity Test</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required">Rate (₹)</label>
+                        <input type="number" step="0.01" value="500.00" placeholder="Enter rate">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Currency</label>
+                        <select>
+                            <option value="INR" selected>INR - Indian Rupee</option>
+                            <option value="USD">USD - US Dollar</option>
+                            <option value="EUR">EUR - Euro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required">Effective From</label>
+                        <input type="date" value="2024-01-01">
+                    </div>
+                    <div class="form-group">
+                        <label>Effective To</label>
+                        <input type="date" placeholder="Leave blank for current rate">
+                        <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Leave blank to keep rate active indefinitely</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select>
+                        <option value="active" selected>Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="approval-section">
+                    <h4 style="color: #2c3e50; margin-bottom: 0.5rem;">Approval Status</h4>
+                    <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> <span style="color: #27ae60;">Approved</span></p>
+                    <p style="margin-bottom: 0.5rem;"><strong>Approved By:</strong> Dr. Rajesh Kumar</p>
+                    <p><strong>Approved Date:</strong> 2024-01-01 10:30 AM</p>
+                    <div style="margin-top: 1rem;">
+                        <button type="button" class="btn btn-warning">Reject</button>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4 style="color: #2c3e50; margin-bottom: 1rem;">Rate History</h4>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Rate (₹)</th>
+                                <th>Effective From</th>
+                                <th>Effective To</th>
+                                <th>Changed By</th>
+                                <th>Changed Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>₹500.00</td>
+                                <td>2024-01-01</td>
+                                <td>-</td>
+                                <td>Dr. Rajesh Kumar</td>
+                                <td>2024-01-01 10:30</td>
+                            </tr>
+                            <tr>
+                                <td>₹450.00</td>
+                                <td>2023-01-01</td>
+                                <td>2023-12-31</td>
+                                <td>Dr. Rajesh Kumar</td>
+                                <td>2023-01-01 09:15</td>
+                            </tr>
+                            <tr>
+                                <td>₹400.00</td>
+                                <td>2022-01-01</td>
+                                <td>2022-12-31</td>
+                                <td>Dr. Rajesh Kumar</td>
+                                <td>2022-01-01 11:00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Save Rate</button>
+                    <button type="button" class="btn btn-warning">Approve</button>
+                    <a href="rate-card-standard.html" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Sample Disposal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 2rem; }
+        .form-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .info-section { background: #f8f9fa; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; }
+        .info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .info-item { font-size: 0.9rem; }
+        .info-item label { color: #7f8c8d; }
+        .info-item .value { font-weight: 600; color: #2c3e50; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group label.required::after { content: " *"; color: #e74c3c; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .authorization-section { background: #fff3cd; padding: 1rem; border-radius: 4px; margin: 1rem 0; border-left: 4px solid #f39c12; }
+        .authorization-section h4 { color: #2c3e50; margin-bottom: 0.5rem; }
+        .authorization-info { font-size: 0.9rem; color: #7f8c8d; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; margin-right: 1rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn:hover { opacity: 0.9; }
+        .form-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1; }
+        .status-badge { padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600; display: inline-block; margin-bottom: 1rem; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-authorized { background: #d4edda; color: #155724; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Sample Disposal</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="form-card">
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Sample Disposal Request</h2>
+            
+            <div class="info-section">
+                <div class="info-row">
+                    <div class="info-item">
+                        <label>Sample ID:</label>
+                        <div class="value">SMP-2024-00118</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Sample Name:</label>
+                        <div class="value">Test Sample</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Current Status:</label>
+                        <div class="value">Approved</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Disposal Request Status:</label>
+                        <div class="value"><span class="status-badge status-authorized">Authorized</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="authorization-section">
+                <h4>Authorization Details</h4>
+                <div class="authorization-info">
+                    <strong>Authorized By:</strong> Dr. Priya Sharma (Quality Manager)<br>
+                    <strong>Authorization Date:</strong> 2024-01-17 10:00 AM<br>
+                    <strong>Authorization Level:</strong> Level 2 (Quality Manager)
+                </div>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label class="required">Disposal Method</label>
+                    <select>
+                        <option value="">-- Select Disposal Method --</option>
+                        <option value="incinerate" selected>Incinerate (High-temperature incineration)</option>
+                        <option value="autoclave">Autoclave (Steam sterilization)</option>
+                        <option value="chemical">Chemical Treatment (Chemical decontamination)</option>
+                        <option value="return">Return to Customer</option>
+                        <option value="hazardous">Hazardous Waste Disposal</option>
+                        <option value="other">Other (Specify in remarks)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Disposal Reason</label>
+                    <textarea placeholder="Enter reason for disposal">Sample testing completed. Retention period expired. Regulatory requirement met. Sample can be safely disposed.</textarea>
+                </div>
+
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="required">Disposal Date</label>
+                        <input type="date" value="2024-01-18">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Disposal Time</label>
+                        <input type="time" value="14:00">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Disposal Certificate</label>
+                    <input type="file" accept=".pdf,.jpg,.png">
+                    <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Upload disposal certificate (PDF, JPG, PNG - Max 10MB)</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Disposal Documentation</label>
+                    <input type="file" accept=".pdf,.jpg,.png">
+                    <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Upload additional disposal documentation (PDF, JPG, PNG - Max 10MB)</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Remarks</label>
+                    <textarea placeholder="Any additional remarks">Disposal performed as per SOP-005. Certificate generated and attached. All documentation complete.</textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-success">Generate Disposal Certificate</button>
+                    <button type="submit" class="btn btn-danger">Execute Disposal</button>
+                    <a href="sample-details.html?id=SMP-2024-00118" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

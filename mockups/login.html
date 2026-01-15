@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .login-container { background: white; padding: 3rem; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); max-width: 450px; width: 100%; }
+        .logo { text-align: center; margin-bottom: 2rem; }
+        .logo h1 { color: #2c3e50; font-size: 2rem; margin-bottom: 0.5rem; }
+        .logo p { color: #7f8c8d; font-size: 0.9rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group input { width: 100%; padding: 0.75rem; border: 2px solid #ecf0f1; border-radius: 6px; font-size: 1rem; transition: border-color 0.3s; }
+        .form-group input:focus { outline: none; border-color: #3498db; }
+        .form-group input[type="checkbox"] { width: auto; margin-right: 0.5rem; }
+        .checkbox-group { display: flex; align-items: center; }
+        .forgot-password { text-align: right; margin-bottom: 1.5rem; }
+        .forgot-password a { color: #3498db; text-decoration: none; font-size: 0.9rem; }
+        .forgot-password a:hover { text-decoration: underline; }
+        .btn { width: 100%; padding: 0.75rem; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: opacity 0.3s; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-primary:hover { opacity: 0.9; }
+        .divider { text-align: center; margin: 1.5rem 0; color: #7f8c8d; position: relative; }
+        .divider::before, .divider::after { content: ''; position: absolute; top: 50%; width: 45%; height: 1px; background: #ecf0f1; }
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+        .demo-accounts { background: #f8f9fa; padding: 1rem; border-radius: 6px; margin-top: 1.5rem; }
+        .demo-accounts h4 { color: #2c3e50; font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .demo-account { padding: 0.5rem; background: white; border-radius: 4px; margin-bottom: 0.5rem; font-size: 0.85rem; cursor: pointer; transition: background 0.3s; }
+        .demo-account:hover { background: #e8f4f8; }
+        .demo-account strong { color: #2c3e50; }
+        .demo-account small { color: #7f8c8d; display: block; margin-top: 0.25rem; }
+        .error-message { background: #f8d7da; color: #721c24; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.9rem; display: none; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1>🔬 LIMS</h1>
+            <p>Laboratory Information Management System</p>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            Invalid username or password. Please try again.
+        </div>
+
+        <form id="loginForm" onsubmit="return false;">
+            <div class="form-group">
+                <label for="username">Username or Email</label>
+                <input type="text" id="username" name="username" placeholder="Enter username or email" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="rememberMe" name="rememberMe">
+                <label for="rememberMe" style="margin: 0; font-weight: normal;">Remember me</label>
+            </div>
+
+            <div class="forgot-password">
+                <a href="#" onclick="alert('Password reset link will be sent to your email'); return false;">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary" onclick="window.location.href='index.html'">Login</button>
+        </form>
+
+        <div class="divider">or</div>
+
+        <div class="demo-accounts">
+            <h4>Demo Accounts (Click to Login)</h4>
+            <div class="demo-account" onclick="loginAs('admin', 'Administrator')">
+                <strong>Administrator</strong>
+                <small>Full system access</small>
+            </div>
+            <div class="demo-account" onclick="loginAs('rajesh.kumar', 'Lab Manager')">
+                <strong>Lab Manager</strong>
+                <small>Lab operations management</small>
+            </div>
+            <div class="demo-account" onclick="loginAs('priya.sharma', 'Reviewer')">
+                <strong>Reviewer</strong>
+                <small>Result review and approval</small>
+            </div>
+            <div class="demo-account" onclick="loginAs('tech.a', 'Technician')">
+                <strong>Technician</strong>
+                <small>Test execution and result entry</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function loginAs(username, role) {
+            // Store user info (in real app, this would be handled by backend)
+            sessionStorage.setItem('currentUser', username);
+            sessionStorage.setItem('currentRole', role);
+            window.location.href = 'index.html';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation (in real app, this would be backend authentication)
+            if (username && password) {
+                sessionStorage.setItem('currentUser', username);
+                sessionStorage.setItem('currentRole', 'User');
+                window.location.href = 'index.html';
+            } else {
+                document.getElementById('errorMessage').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Create/Edit Discount</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .form-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; border-bottom: 2px solid #ecf0f1; flex-wrap: wrap; }
+        .tab { padding: 0.75rem 1.5rem; background: #ecf0f1; color: #7f8c8d; border: none; border-radius: 4px 4px 0 0; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+        .tab.active { background: #3498db; color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group label.required::after { content: " *"; color: #e74c3c; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; margin-right: 1rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn:hover { opacity: 0.9; }
+        .form-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1; }
+        .info-box { background: #e8f4f8; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid #3498db; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Discount Management</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="form-card">
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Create/Edit Discount</h2>
+            
+            <div class="info-box">
+                <strong>Discount Code:</strong> DISC-001 (Auto-generated)
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('basic')">Basic Information</button>
+                <button class="tab" onclick="showTab('applicability')">Applicability</button>
+                <button class="tab" onclick="showTab('validity')">Validity</button>
+                <button class="tab" onclick="showTab('rules')">Rules</button>
+                <button class="tab" onclick="showTab('approval')">Approval</button>
+            </div>
+
+            <form>
+                <!-- Basic Information Tab -->
+                <div id="basic" class="tab-content active">
+                    <div class="form-group">
+                        <label class="required">Discount Name</label>
+                        <input type="text" value="Volume Discount - 10%" placeholder="Enter discount name">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Discount Type</label>
+                        <select id="discountType" onchange="updateDiscountFields()">
+                            <option value="percentage" selected>Percentage</option>
+                            <option value="amount">Fixed Amount</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" id="percentageField">
+                            <label class="required">Discount Percentage (%)</label>
+                            <input type="number" step="0.01" value="10.00" placeholder="Enter percentage">
+                        </div>
+                        <div class="form-group" id="amountField" style="display: none;">
+                            <label class="required">Discount Amount (₹)</label>
+                            <input type="number" step="0.01" placeholder="Enter amount">
+                        </div>
+                        <div class="form-group">
+                            <label>Maximum Discount Amount (₹)</label>
+                            <input type="number" step="0.01" value="5000.00" placeholder="Enter maximum discount">
+                            <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Maximum discount limit (optional)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applicability Tab -->
+                <div id="applicability" class="tab-content">
+                    <div class="form-group">
+                        <label class="required">Applicable To</label>
+                        <select id="applicableTo" onchange="updateApplicabilityFields()">
+                            <option value="party" selected>Party</option>
+                            <option value="test">Test</option>
+                            <option value="category">Test Category</option>
+                            <option value="all">All</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="partyField">
+                        <label class="required">Party</label>
+                        <select>
+                            <option value="">-- Select Party --</option>
+                            <option value="1" selected>ABC Pharmaceuticals Ltd. (PRT-001)</option>
+                            <option value="2">XYZ Chemicals Pvt. Ltd. (PRT-002)</option>
+                            <option value="3">DEF Food Industries (PRT-003)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="testField" style="display: none;">
+                        <label class="required">Test</label>
+                        <select>
+                            <option value="">-- Select Test --</option>
+                            <option value="1">TST-001 - pH Analysis</option>
+                            <option value="2">TST-002 - Moisture Content</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="categoryField" style="display: none;">
+                        <label class="required">Test Category</label>
+                        <select>
+                            <option value="">-- Select Category --</option>
+                            <option value="chemical">Chemical Analysis</option>
+                            <option value="physical">Physical Testing</option>
+                            <option value="microbiological">Microbiological</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Minimum Amount (₹)</label>
+                            <input type="number" step="0.01" value="10000.00" placeholder="Enter minimum amount">
+                            <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Discount applies if order amount >= this</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Minimum Quantity</label>
+                            <input type="number" value="5" placeholder="Enter minimum quantity">
+                            <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Discount applies if test count >= this</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Validity Tab -->
+                <div id="validity" class="tab-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Effective From</label>
+                            <input type="date" value="2024-01-01">
+                        </div>
+                        <div class="form-group">
+                            <label>Effective To</label>
+                            <input type="date" value="2024-12-31" placeholder="Leave blank for indefinite">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select>
+                            <option value="active" selected>Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Rules Tab -->
+                <div id="rules" class="tab-content">
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <input type="number" value="1" min="1" placeholder="Lower number = higher priority">
+                        <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Lower number = higher priority (1 is highest)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" checked> Cumulative Discount
+                        </label>
+                        <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Allow this discount to be combined with other discounts</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Discount Rules</label>
+                        <textarea placeholder="Enter additional discount rules or conditions...">Apply 10% discount on orders above ₹10,000 from ABC Pharmaceuticals Ltd.</textarea>
+                    </div>
+                </div>
+
+                <!-- Approval Tab -->
+                <div id="approval" class="tab-content">
+                    <div class="form-group">
+                        <label>Approval Required</label>
+                        <select>
+                            <option value="no" selected>No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="info-box">
+                        <h4 style="color: #2c3e50; margin-bottom: 0.5rem;">Approval Status</h4>
+                        <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> <span style="color: #27ae60;">Approved</span></p>
+                        <p style="margin-bottom: 0.5rem;"><strong>Approved By:</strong> Dr. Rajesh Kumar</p>
+                        <p><strong>Approved Date:</strong> 2024-01-01 10:30 AM</p>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Save Discount</button>
+                    <button type="button" class="btn btn-primary" onclick="alert('Test discount calculation'); return false;">Test Calculation</button>
+                    <button type="button" class="btn btn-primary">Approve</button>
+                    <a href="discount-list.html" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function updateDiscountFields() {
+            const type = document.getElementById('discountType').value;
+            if (type === 'percentage') {
+                document.getElementById('percentageField').style.display = 'block';
+                document.getElementById('amountField').style.display = 'none';
+            } else {
+                document.getElementById('percentageField').style.display = 'none';
+                document.getElementById('amountField').style.display = 'block';
+            }
+        }
+
+        function updateApplicabilityFields() {
+            const applicable = document.getElementById('applicableTo').value;
+            document.getElementById('partyField').style.display = applicable === 'party' ? 'block' : 'none';
+            document.getElementById('testField').style.display = applicable === 'test' ? 'block' : 'none';
+            document.getElementById('categoryField').style.display = applicable === 'category' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
+

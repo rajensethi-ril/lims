@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Sample List</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1400px; margin: 2rem auto; padding: 0 2rem; }
+        .section { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .section h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; }
+        .filters { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .filter-group { display: flex; flex-direction: column; }
+        .filter-group label { font-size: 0.9rem; color: #7f8c8d; margin-bottom: 0.25rem; }
+        .filter-group select, .filter-group input { padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th, .table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .table tr:hover { background: #f8f9fa; }
+        .badge { padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+        .badge-received { background: #3498db; color: white; }
+        .badge-prepared { background: #16a085; color: white; }
+        .badge-progress { background: #f39c12; color: white; }
+        .badge-completed { background: #27ae60; color: white; }
+        .badge-approved { background: #27ae60; color: white; }
+        .badge-dispatched { background: #9b59b6; color: white; }
+        .badge-archived { background: #34495e; color: white; }
+        .badge-disposed { background: #7f8c8d; color: white; }
+        .btn { padding: 0.5rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.9rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Sample Management</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <h2>Sample List</h2>
+                <a href="sample-registration.html" class="btn btn-success">+ Register New Sample</a>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select>
+                        <option value="">All Status</option>
+                        <option value="received">Received</option>
+                        <option value="prepared">Prepared</option>
+                        <option value="progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                        <option value="approved">Approved</option>
+                        <option value="archived">Archived</option>
+                        <option value="disposed">Disposed</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Sample Type</label>
+                    <select>
+                        <option value="">All Types</option>
+                        <option value="raw">Raw Material</option>
+                        <option value="finished">Finished Product</option>
+                        <option value="water">Water</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Party/Customer</label>
+                    <select>
+                        <option value="">All Parties</option>
+                        <option value="1">ABC Pharmaceuticals Ltd.</option>
+                        <option value="2">XYZ Chemicals Pvt. Ltd.</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Search</label>
+                    <input type="text" placeholder="Sample ID, Name...">
+                </div>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sample ID</th>
+                        <th>Sample Name</th>
+                        <th>Party/Customer</th>
+                        <th>Sample Type</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                        <th>Received Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>SMP-2024-00123</strong></td>
+                        <td>Paracetamol Tablets 500mg</td>
+                        <td>ABC Pharmaceuticals Ltd.</td>
+                        <td>Finished Product</td>
+                        <td>100 pieces</td>
+                        <td><span class="badge badge-progress">In Progress</span></td>
+                        <td>2024-01-15</td>
+                        <td><a href="sample-details.html?id=SMP-2024-00123" class="btn btn-primary">View</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMP-2024-00124</strong></td>
+                        <td>Active Pharmaceutical Ingredient</td>
+                        <td>XYZ Chemicals Pvt. Ltd.</td>
+                        <td>Raw Material</td>
+                        <td>2.5 kg</td>
+                        <td><span class="badge badge-received">Received</span></td>
+                        <td>2024-01-16</td>
+                        <td><a href="sample-details.html?id=SMP-2024-00124" class="btn btn-primary">View</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMP-2024-00125</strong></td>
+                        <td>Drinking Water Sample</td>
+                        <td>DEF Food Industries</td>
+                        <td>Water</td>
+                        <td>1.0 l</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td>2024-01-14</td>
+                        <td><a href="sample-details.html?id=SMP-2024-00125" class="btn btn-primary">View</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMP-2024-00122</strong></td>
+                        <td>Cotton Fabric Sample</td>
+                        <td>GHI Textiles Ltd.</td>
+                        <td>Raw Material</td>
+                        <td>500 g</td>
+                        <td><span class="badge badge-approved">Approved</span></td>
+                        <td>2024-01-13</td>
+                        <td><a href="sample-details.html?id=SMP-2024-00122" class="btn btn-primary">View</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMP-2024-00121</strong></td>
+                        <td>Food Product Sample</td>
+                        <td>DEF Food Industries</td>
+                        <td>Finished Product</td>
+                        <td>250 g</td>
+                        <td><span class="badge badge-dispatched">Dispatched</span></td>
+                        <td>2024-01-12</td>
+                        <td><a href="sample-details.html?id=SMP-2024-00121" class="btn btn-primary">View</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMP-2024-00120</strong></td>
+                        <td>Chemical Sample</td>
+                        <td>XYZ Chemicals Pvt. Ltd.</td>
+                        <td>Raw Material</td>
+                        <td>1.0 kg</td>
+                        <td><span class="badge badge-prepared">Prepared</span></td>
+                        <td>2024-01-11</td>
+                        <td><a href="sample-details.html?id=SMP-2024-00120" class="btn btn-primary">View</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMP-2024-00119</strong></td>
+                        <td>Water Sample</td>
+                        <td>DEF Food Industries</td>
+                        <td>Water</td>
+                        <td>500 ml</td>
+                        <td><span class="badge badge-archived">Archived</span></td>
+                        <td>2023-12-15</td>
+                        <td><a href="sample-details.html?id=SMP-2024-00119" class="btn btn-primary">View</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMP-2024-00118</strong></td>
+                        <td>Test Sample</td>
+                        <td>ABC Pharmaceuticals Ltd.</td>
+                        <td>Finished Product</td>
+                        <td>100 g</td>
+                        <td><span class="badge badge-disposed">Disposed</span></td>
+                        <td>2023-11-20</td>
+                        <td><a href="sample-details.html?id=SMP-2024-00118" class="btn btn-primary">View</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+

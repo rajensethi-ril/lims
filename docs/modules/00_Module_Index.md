@@ -27,7 +27,14 @@ This directory contains detailed requirements documents for all modules of the L
    - Result entry and approval
    - OOS handling and retest
 
-3. **[Equipment & Calibration Module](03_Equipment_Calibration_Module.md)**
+3. **[Dynamic Rules Engine Module](16_Dynamic_Rules_Engine_Module.md)**
+   - Runtime rule configuration
+   - Validation, calculation, workflow, and business logic rules
+   - Rule versioning and testing
+   - No-code rule definition
+   - Rule assignment to tests, categories, and global scope
+
+4. **[Equipment & Calibration Module](03_Equipment_Calibration_Module.md)**
    - Equipment master management
    - Calibration scheduling and tracking
    - Maintenance management
@@ -35,19 +42,19 @@ This directory contains detailed requirements documents for all modules of the L
 
 ### Customer & Billing Modules
 
-4. **[Party/Customer Management Module](04_Party_Customer_Management_Module.md)**
+5. **[Party/Customer Management Module](04_Party_Customer_Management_Module.md)**
    - Party master management
    - GSTIN validation
    - TDS configuration
    - Credit limit management
 
-5. **[Pricing & Discount Module](05_Pricing_Discount_Module.md)**
+6. **[Pricing & Discount Module](05_Pricing_Discount_Module.md)**
    - Standard rate cards
    - Party-wise rate cards
    - Discount management
    - Package pricing
 
-6. **[Billing & Invoicing Module](06_Billing_Invoicing_Module.md)**
+7. **[Billing & Invoicing Module](06_Billing_Invoicing_Module.md)**
    - Invoice generation
    - Payment tracking
    - Outstanding management
@@ -55,19 +62,19 @@ This directory contains detailed requirements documents for all modules of the L
 
 ### Tax & Compliance Modules
 
-7. **[GST Management Module](07_GST_Management_Module.md)**
+8. **[GST Management Module](07_GST_Management_Module.md)**
    - GST calculation (CGST, SGST, IGST)
    - E-invoice generation
    - GSTR-1 export
    - Tax compliance
 
-8. **[TDS Management Module](08_TDS_Management_Module.md)**
+9. **[TDS Management Module](08_TDS_Management_Module.md)**
    - TDS calculation
    - TDS certificate generation (Form 16A)
    - TDS payment tracking
    - TDS return preparation
 
-9. **[E-Way Bill Module](09_E-Way_Bill_Module.md)**
+10. **[E-Way Bill Module](09_E-Way_Bill_Module.md)**
    - E-Way Bill generation
    - Transporter management
    - E-Way Bill tracking
@@ -75,13 +82,13 @@ This directory contains detailed requirements documents for all modules of the L
 
 ### Internationalization Modules
 
-10. **[Multi-Currency Module](10_Multi-Currency_Module.md)**
+11. **[Multi-Currency Module](10_Multi-Currency_Module.md)**
     - Currency master
     - Exchange rate management
     - Currency conversion
     - Multi-currency invoicing
 
-11. **[Multi-Language Module](11_Multi-Language_Module.md)**
+12. **[Multi-Language Module](11_Multi-Language_Module.md)**
     - Language master
     - UI translation
     - Content translation
@@ -89,13 +96,13 @@ This directory contains detailed requirements documents for all modules of the L
 
 ### Reporting & Quality Modules
 
-12. **[Report Generation Module](12_Report_Generation_Module.md)**
+13. **[Report Generation Module](12_Report_Generation_Module.md)**
     - Test report (COA) generation
     - Operational reports
     - Financial reports
     - Compliance reports
 
-13. **[Quality Control Module](13_Quality_Control_Module.md)**
+14. **[Quality Control Module](13_Quality_Control_Module.md)**
     - QC sample management
     - Control charts
     - OOS investigation
@@ -103,13 +110,13 @@ This directory contains detailed requirements documents for all modules of the L
 
 ### System Modules
 
-14. **[User & Role Management Module](14_User_Role_Management_Module.md)**
+15. **[User & Role Management Module](14_User_Role_Management_Module.md)**
     - User account management
     - Role-based access control (RBAC)
     - Permission management
     - Authentication and security
 
-15. **[NABL Compliance Module](15_NABL_Compliance_Module.md)**
+16. **[NABL Compliance Module](15_NABL_Compliance_Module.md)**
     - NABL certificate management
     - Scope of accreditation
     - Test accreditation linkage
@@ -140,7 +147,8 @@ Each module document follows a consistent structure:
 
 ### Core Dependencies
 - **Sample Management** → Test Management, Party Management
-- **Test Management** → Equipment Management, Quality Control
+- **Test Management** → Dynamic Rules Engine, Equipment Management, Quality Control
+- **Dynamic Rules Engine** → Test Management (core integration)
 - **Billing** → Pricing, Party Management, GST, TDS
 - **Report Generation** → All modules (data source)
 
@@ -159,6 +167,7 @@ Each module document follows a consistent structure:
 ### Phase 1: Core Modules (Months 1-3)
 - Sample Management
 - Test Management
+- Dynamic Rules Engine
 - Equipment & Calibration
 - User & Role Management
 
@@ -194,6 +203,8 @@ Each module document follows a consistent structure:
 ### Core Features
 - ✅ Sample lifecycle management
 - ✅ Test execution and result management
+- ✅ Dynamic rule-based validation and calculations
+- ✅ Runtime rule configuration without code changes
 - ✅ Equipment calibration tracking
 - ✅ User and role management
 

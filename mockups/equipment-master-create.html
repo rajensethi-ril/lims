@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Create/Edit Equipment</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .form-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; border-bottom: 2px solid #ecf0f1; }
+        .tab { padding: 0.75rem 1.5rem; background: #ecf0f1; color: #7f8c8d; border: none; border-radius: 4px 4px 0 0; cursor: pointer; font-weight: 600; }
+        .tab.active { background: #3498db; color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group label.required::after { content: " *"; color: #e74c3c; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .form-group textarea { min-height: 80px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; margin-right: 1rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn:hover { opacity: 0.9; }
+        .form-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1; }
+        .info-box { background: #e8f4f8; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid #3498db; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Equipment Master</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="form-card">
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Create/Edit Equipment</h2>
+            
+            <div class="info-box">
+                <strong>Equipment Code:</strong> EQ-005 (Auto-generated)
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('basic')">Basic Information</button>
+                <button class="tab" onclick="showTab('calibration')">Calibration</button>
+                <button class="tab" onclick="showTab('technical')">Technical Specs</button>
+                <button class="tab" onclick="showTab('maintenance')">Maintenance</button>
+            </div>
+
+            <form>
+                <!-- Basic Information Tab -->
+                <div id="basic" class="tab-content active">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Equipment Name</label>
+                            <input type="text" value="pH Meter" placeholder="Enter equipment name">
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Equipment Type</label>
+                            <select>
+                                <option value="">-- Select Type --</option>
+                                <option value="balance">Balance</option>
+                                <option value="ph" selected>pH Meter</option>
+                                <option value="hplc">HPLC</option>
+                                <option value="spectrophotometer">Spectrophotometer</option>
+                                <option value="moisture">Moisture Analyzer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Manufacturer</label>
+                            <input type="text" value="HANNA" placeholder="Enter manufacturer">
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Model Number</label>
+                            <input type="text" value="HI-2210" placeholder="Enter model number">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Serial Number</label>
+                            <input type="text" value="SN-2024-001" placeholder="Enter serial number">
+                        </div>
+                        <div class="form-group">
+                            <label>Asset Number</label>
+                            <input type="text" value="AST-005" placeholder="Enter asset number">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Purchase Date</label>
+                            <input type="date" value="2023-06-15">
+                        </div>
+                        <div class="form-group">
+                            <label>Purchase Cost (₹)</label>
+                            <input type="number" step="0.01" value="25000.00" placeholder="Enter purchase cost">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" value="Lab Room 1" placeholder="Enter location">
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <select>
+                                <option value="lab" selected>Laboratory</option>
+                                <option value="qc">Quality Control</option>
+                                <option value="rd">R&D</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select>
+                            <option value="active" selected>Active</option>
+                            <option value="maintenance">Under Maintenance</option>
+                            <option value="calibration_due">Calibration Due</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="retired">Retired</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Calibration Tab -->
+                <div id="calibration" class="tab-content">
+                    <div class="form-group">
+                        <label>Calibration Required</label>
+                        <select>
+                            <option value="yes" selected>Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Calibration Frequency (Days)</label>
+                            <input type="number" value="90" placeholder="Enter frequency in days">
+                        </div>
+                        <div class="form-group">
+                            <label>Calibration Type</label>
+                            <select>
+                                <option value="external" selected>External</option>
+                                <option value="internal">Internal</option>
+                                <option value="both">Both</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Last Calibration Date</label>
+                            <input type="date" value="2023-11-15">
+                        </div>
+                        <div class="form-group">
+                            <label>Next Calibration Due Date</label>
+                            <input type="date" value="2024-01-18" readonly style="background: #ecf0f1;">
+                            <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Auto-calculated based on frequency</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Calibration Vendor</label>
+                        <input type="text" value="Calibration Services Ltd." placeholder="Enter vendor name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Traceability Standard</label>
+                        <input type="text" value="NPL (National Physical Laboratory)" placeholder="Enter standard reference">
+                    </div>
+                </div>
+
+                <!-- Technical Specs Tab -->
+                <div id="technical" class="tab-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Measurement Range</label>
+                            <input type="text" value="0.00 to 14.00 pH" placeholder="Enter measurement range">
+                        </div>
+                        <div class="form-group">
+                            <label>Accuracy</label>
+                            <input type="text" value="±0.01 pH" placeholder="Enter accuracy">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Resolution</label>
+                            <input type="text" value="0.01 pH" placeholder="Enter resolution">
+                        </div>
+                        <div class="form-group">
+                            <label>Temperature Range</label>
+                            <input type="text" value="0°C to 100°C" placeholder="Enter temperature range">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Specifications Document</label>
+                        <input type="file" accept=".pdf,.doc,.docx">
+                        <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Upload specifications document (PDF, DOC, DOCX - Max 10MB)</small>
+                    </div>
+                </div>
+
+                <!-- Maintenance Tab -->
+                <div id="maintenance" class="tab-content">
+                    <div class="form-group">
+                        <label>Maintenance Required</label>
+                        <select>
+                            <option value="yes" selected>Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Maintenance Frequency (Days)</label>
+                            <input type="number" value="180" placeholder="Enter frequency in days">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Maintenance Date</label>
+                            <input type="date" value="2023-12-01">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Next Maintenance Due Date</label>
+                        <input type="date" value="2024-05-30" readonly style="background: #ecf0f1;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Maintenance Vendor</label>
+                        <input type="text" value="Equipment Services Pvt. Ltd." placeholder="Enter maintenance vendor">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Save Equipment</button>
+                    <a href="equipment-master.html" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Reports</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1400px; margin: 2rem auto; padding: 0 2rem; }
+        .section { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .section h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+        .report-categories { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+        .report-card { border: 1px solid #ecf0f1; border-radius: 8px; padding: 1.5rem; transition: box-shadow 0.3s; cursor: pointer; }
+        .report-card:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .report-card h3 { color: #2c3e50; margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .report-card p { color: #7f8c8d; font-size: 0.9rem; margin-bottom: 1rem; }
+        .report-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .report-list { list-style: none; }
+        .report-list li { padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1; }
+        .report-list li:last-child { border-bottom: none; }
+        .report-list a { color: #3498db; text-decoration: none; display: flex; justify-content: space-between; align-items: center; }
+        .report-list a:hover { text-decoration: underline; }
+        .badge { padding: 0.25rem 0.5rem; border-radius: 12px; font-size: 0.75rem; background: #ecf0f1; color: #2c3e50; }
+        .filters { background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; }
+        .filters h3 { color: #2c3e50; margin-bottom: 1rem; font-size: 1.1rem; }
+        .filter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+        .filter-group { display: flex; flex-direction: column; }
+        .filter-group label { font-size: 0.9rem; color: #7f8c8d; margin-bottom: 0.25rem; }
+        .filter-group input, .filter-group select { padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Reports</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="filters">
+            <h3>Quick Report Generator</h3>
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Report Type</label>
+                    <select>
+                        <option value="">-- Select Report Type --</option>
+                        <option value="sample">Sample Report</option>
+                        <option value="test">Test Report</option>
+                        <option value="result">Result Report</option>
+                        <option value="equipment">Equipment Report</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Date From</label>
+                    <input type="date" value="2024-01-01">
+                </div>
+                <div class="filter-group">
+                    <label>Date To</label>
+                    <input type="date" value="2024-01-31">
+                </div>
+                <div class="filter-group" style="justify-content: flex-end;">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-primary">Generate Report</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Sample Reports</h2>
+            <div class="report-categories">
+                <div class="report-card">
+                    <div class="icon">📋</div>
+                    <h3>Sample Register</h3>
+                    <p>Complete list of all registered samples with status and details</p>
+                    <ul class="report-list">
+                        <li><a href="#">Daily Sample Register <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Monthly Sample Register <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Sample Register by Status <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Sample Register by Customer <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="report-card">
+                    <div class="icon">📦</div>
+                    <h3>Sample Status Report</h3>
+                    <p>Current status of all samples in the system</p>
+                    <ul class="report-list">
+                        <li><a href="#">Samples by Status <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Pending Samples <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Completed Samples <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Overdue Samples <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="report-card">
+                    <div class="icon">📤</div>
+                    <h3>Sample Dispatch Report</h3>
+                    <p>Details of dispatched samples and delivery status</p>
+                    <ul class="report-list">
+                        <li><a href="#">Dispatch Register <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Dispatch by Date Range <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Pending Dispatches <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🧪 Test Reports</h2>
+            <div class="report-categories">
+                <div class="report-card">
+                    <div class="icon">📊</div>
+                    <h3>Test Execution Report</h3>
+                    <p>Test execution status and progress tracking</p>
+                    <ul class="report-list">
+                        <li><a href="#">Test Execution Summary <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Tests by Technician <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Tests by Status <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Test Turnaround Time <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="report-card">
+                    <div class="icon">✅</div>
+                    <h3>Test Result Report</h3>
+                    <p>Test results with pass/fail status and values</p>
+                    <ul class="report-list">
+                        <li><a href="#">Test Results Summary <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Pass/Fail Report <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">OOS (Out of Specification) Report <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Test Results by Test Type <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="report-card">
+                    <div class="icon">⏱️</div>
+                    <h3>Test Performance Report</h3>
+                    <p>Performance metrics and efficiency analysis</p>
+                    <ul class="report-list">
+                        <li><a href="#">Average Turnaround Time <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Test Volume Report <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Test Efficiency Report <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 Equipment Reports</h2>
+            <div class="report-categories">
+                <div class="report-card">
+                    <div class="icon">⚙️</div>
+                    <h3>Equipment Status Report</h3>
+                    <p>Current status and availability of equipment</p>
+                    <ul class="report-list">
+                        <li><a href="#">Equipment Master List <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Equipment by Status <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Equipment Utilization Report <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="report-card">
+                    <div class="icon">📅</div>
+                    <h3>Calibration Report</h3>
+                    <p>Calibration schedule and history</p>
+                    <ul class="report-list">
+                        <li><a href="#">Calibration Schedule <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Calibration Due Report <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Calibration History <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Overdue Calibrations <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="report-card">
+                    <div class="icon">🔧</div>
+                    <h3>Maintenance Report</h3>
+                    <p>Maintenance schedule and history</p>
+                    <ul class="report-list">
+                        <li><a href="#">Maintenance Schedule <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Maintenance Due Report <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Maintenance History <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>👥 User & Activity Reports</h2>
+            <div class="report-categories">
+                <div class="report-card">
+                    <div class="icon">👤</div>
+                    <h3>User Activity Report</h3>
+                    <p>User login and activity tracking</p>
+                    <ul class="report-list">
+                        <li><a href="#">User Login Report <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">User Activity Log <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Tests by User <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="report-card">
+                    <div class="icon">📝</div>
+                    <h3>Audit Trail Report</h3>
+                    <p>Complete audit trail of system changes</p>
+                    <ul class="report-list">
+                        <li><a href="#">Data Change Log <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Result Modification Log <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">System Access Log <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📈 Summary & Analytics</h2>
+            <div class="report-categories">
+                <div class="report-card">
+                    <div class="icon">📊</div>
+                    <h3>Dashboard Summary</h3>
+                    <p>Executive summary and key metrics</p>
+                    <ul class="report-list">
+                        <li><a href="#">Daily Summary Report <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Monthly Summary Report <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Yearly Summary Report <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="report-card">
+                    <div class="icon">📉</div>
+                    <h3>Trend Analysis</h3>
+                    <p>Trends and patterns in test execution</p>
+                    <ul class="report-list">
+                        <li><a href="#">Test Volume Trends <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Pass/Fail Trends <span class="badge">PDF/Excel</span></a></li>
+                        <li><a href="#">Customer Test Trends <span class="badge">PDF/Excel</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

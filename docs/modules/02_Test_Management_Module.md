@@ -40,11 +40,13 @@ This module covers:
 - Test master with multi-language support
 - HSN code mapping for billing
 - NABL accreditation status tracking
-- Result entry with validation
-- Multi-level approval workflow
-- OOS (Out of Specification) handling
+- Result entry with validation (via Dynamic Rules Engine)
+- Multi-level approval workflow (via Dynamic Rules Engine)
+- OOS (Out of Specification) handling (via Dynamic Rules Engine)
 - Retest functionality
 - Measurement uncertainty calculation
+- Dynamic rule-based validation and calculations
+- Runtime rule configuration for different test methods
 
 ---
 
@@ -218,10 +220,12 @@ This module covers:
 
 **FR-TM-014**: System shall validate results:
 - Data type validation
-- Range validation (if limits defined)
+- Range validation (via Dynamic Rules Engine - if limits defined)
 - Decimal places validation
 - Required field validation
 - Format validation
+- Custom validation rules (via Dynamic Rules Engine)
+- Cross-parameter validation (via Dynamic Rules Engine)
 
 #### 2.3.4 Instrument Integration
 **FR-TM-015**: System shall support instrument integration (if available):
@@ -231,30 +235,67 @@ This module covers:
 - Data mapping and transformation
 - Validation of imported data
 
+**FR-TM-015A**: System shall maintain instrument master for integration:
+- **Instrument Type**: Type of instrument (HPLC, GC, Spectrophotometer, etc.)
+- **Instrument Model**: Model and manufacturer
+- **Communication Protocol**: RS232, USB, Ethernet, TCP/IP, etc.
+- **Data Format**: Instrument-specific data format
+- **Connection Settings**: Connection parameters (port, baud rate, IP address, etc.)
+- **Data Mapping**: Map instrument output to test parameters
+- **Calibration Linkage**: Link instrument calibration to data validity
+
+**FR-TM-015B**: System shall support real-time data capture:
+- **Live Data Streaming**: Real-time data capture from instruments
+- **Data Validation on Capture**: Validate data as it's captured
+- **Automatic Result Entry**: Auto-populate results from instrument data
+- **Instrument Status Monitoring**: Monitor instrument status (online/offline, error states)
+- **Data Quality Checks**: Perform quality checks on captured data
+
+**FR-TM-015C**: System shall support instrument-specific features:
+- **Instrument Drivers**: Support for various instrument drivers
+- **Data Parsing**: Parse instrument-specific data formats
+- **Multi-parameter Capture**: Capture multiple parameters from single instrument run
+- **Batch Data Import**: Import batch data from instruments
+- **Data Transformation**: Transform instrument data to standard format
+- **Error Handling**: Handle instrument communication errors gracefully
+
+**FR-TM-015D**: System shall validate instrument data:
+- **Data Format Validation**: Validate data format matches expected format
+- **Range Validation**: Validate data within acceptable ranges
+- **Completeness Check**: Ensure all required data is captured
+- **Calibration Status Check**: Verify instrument is calibrated before accepting data
+- **Data Integrity Check**: Verify data integrity and consistency
+
 #### 2.3.5 Result Calculation
 **FR-TM-016**: System shall support calculated results:
-- Formula-based calculations
-- Multiple parameter calculations
+- Formula-based calculations (via Dynamic Rules Engine)
+- Multiple parameter calculations (via Dynamic Rules Engine)
 - Average, sum, difference calculations
-- Custom formula support
+- Custom formula support (via Dynamic Rules Engine)
+- Conditional calculations (via Dynamic Rules Engine)
+- Derived parameter calculations (via Dynamic Rules Engine)
 
 ### 2.4 Result Validation
 
 #### 2.4.1 Specification Validation
-**FR-TM-017**: System shall validate results against specifications:
-- Check minimum value
-- Check maximum value
-- Check range
-- Auto-determine Pass/Fail
-- Flag OOS (Out of Specification) results
+**FR-TM-017**: System shall validate results against specifications (via Dynamic Rules Engine):
+- Execute validation rules from Dynamic Rules Engine
+- Check minimum value (via rules)
+- Check maximum value (via rules)
+- Check range (via rules)
+- Auto-determine Pass/Fail (via rules)
+- Flag OOS (Out of Specification) results (via rules)
+- Method-specific validation rules
+- Category-specific validation rules
 
 #### 2.4.2 OOS Handling
-**FR-TM-018**: System shall handle OOS results:
-- Auto-flag OOS results
-- Require mandatory remarks for OOS
-- Initiate OOS investigation workflow
-- Link to CAPA (if applicable)
-- Prevent approval without OOS resolution
+**FR-TM-018**: System shall handle OOS results (via Dynamic Rules Engine):
+- Auto-flag OOS results (via business logic rules)
+- Require mandatory remarks for OOS (via validation rules)
+- Initiate OOS investigation workflow (via workflow rules)
+- Link to CAPA (if applicable) (via business logic rules)
+- Prevent approval without OOS resolution (via workflow rules)
+- Method-specific OOS handling rules
 
 #### 2.4.3 Quality Control Validation
 **FR-TM-019**: System shall validate against QC samples:
@@ -289,12 +330,14 @@ This module covers:
 - Request additional information
 
 #### 2.5.3 Approval Rules
-**FR-TM-023**: System shall enforce approval rules:
-- OOS results require special approval
-- QC failures require investigation
+**FR-TM-023**: System shall enforce approval rules (via Dynamic Rules Engine):
+- OOS results require special approval (via workflow rules)
+- QC failures require investigation (via workflow rules)
 - Results cannot be modified after final approval
 - Only authorized users can approve
 - Approval cannot be done by same person who entered results
+- Method-specific approval routing (via workflow rules)
+- Conditional approval requirements (via workflow rules)
 
 ### 2.6 Retest Management
 
@@ -671,14 +714,17 @@ CREATE TABLE test_package_items (
 ### BR-TM-003: Result Entry Rules
 - Only assigned technician can enter results (unless override)
 - Results cannot be modified after approval
-- OOS results require mandatory remarks
+- OOS results require mandatory remarks (enforced via Dynamic Rules Engine)
 - All mandatory parameters must have values
+- Validation rules from Dynamic Rules Engine must pass before submission
+- Calculation rules from Dynamic Rules Engine execute automatically
 
 ### BR-TM-004: Approval Rules
 - Reviewer cannot approve own entered results
-- OOS results require special approval
+- OOS results require special approval (enforced via Dynamic Rules Engine workflow rules)
 - Final approval locks results
-- Approval workflow: Technician → Reviewer → Approver (if configured)
+- Approval workflow: Technician → Reviewer → Approver (configurable via Dynamic Rules Engine workflow rules)
+- Workflow routing determined by Dynamic Rules Engine based on test type, result values, and other conditions
 
 ### BR-TM-005: Retest Rules
 - Retest creates new assignment
@@ -713,62 +759,91 @@ CREATE TABLE test_package_items (
 3. Technician clicks "Enter Results"
 4. System displays result entry form
 5. Technician enters parameter values
-6. System validates:
+6. System executes Dynamic Rules Engine:
+   - Get applicable rules for test (test-level, category-level, global)
+   - Execute validation rules
+   - Execute calculation rules (if applicable)
+   - Execute business logic rules
+7. System validates:
    - Data types
-   - Specification limits
+   - Specification limits (via validation rules)
    - Required fields
-7. System checks for OOS
-8. If OOS: System flags and requires remarks
-9. Technician saves/submits results
-10. System updates test status
-11. System notifies reviewer
-12. System creates audit log
+   - Custom validation rules
+8. System checks for OOS (via business logic rules)
+9. If OOS: System flags and requires remarks (via validation rules)
+10. System executes calculation rules for derived parameters
+11. Technician saves/submits results
+12. System updates test status
+13. System executes workflow rules for approval routing
+14. System notifies reviewer
+15. System creates audit log
 ```
 
 ### 7.3 Result Approval Workflow
 ```
 1. Reviewer opens review queue
 2. Reviewer selects test result
-3. Reviewer reviews:
+3. System executes Dynamic Rules Engine workflow rules:
+   - Check approval routing rules
+   - Determine required approval levels
+   - Check conditional approval requirements
+4. Reviewer reviews:
    - Test method
    - Equipment calibration
    - Results
    - Specifications
    - OOS status
-4. If OOS: Reviewer investigates
-5. Reviewer approves or rejects
-6. If approved: System updates status
-7. If rejected: System notifies technician
-8. System creates approval history
-9. If final approval: System locks results
-10. System creates audit log
+   - Rule execution results
+5. If OOS: Reviewer investigates (triggered by business logic rules)
+6. Reviewer approves or rejects
+7. System executes Dynamic Rules Engine:
+   - Execute post-approval workflow rules
+   - Execute status change rules
+   - Execute notification rules
+8. If approved: System updates status (via workflow rules)
+9. If rejected: System notifies technician (via workflow rules)
+10. System creates approval history
+11. If final approval: System locks results
+12. System creates audit log
 ```
 
 ---
 
 ## 8. Integration Points
 
-### 8.1 Sample Management Module
+### 8.1 Dynamic Rules Engine Module
+- Execute validation rules on result entry
+- Execute calculation rules for derived parameters
+- Execute workflow rules for approval routing
+- Execute business logic rules for OOS handling
+- Get rule assignments for tests (test-level, category-level, global)
+- Update results based on rule actions
+- Validate results against dynamic rule conditions
+- Calculate derived values using rule-based formulas
+- Route approvals based on workflow rules
+- Flag OOS based on business logic rules
+
+### 8.2 Sample Management Module
 - Get sample details
 - Update sample status
 - Validate sample for test assignment
 
-### 8.2 Equipment Management Module
+### 8.3 Equipment Management Module
 - Check equipment availability
 - Check equipment calibration status
 - Link equipment to test results
 
-### 8.3 Billing Module
+### 8.4 Billing Module
 - Get test rates
 - Get HSN codes
 - Calculate test charges
 
-### 8.4 Report Generation Module
+### 8.5 Report Generation Module
 - Generate test reports
 - Include test results in COA
 - Display NABL accreditation
 
-### 8.5 Quality Control Module
+### 8.6 Quality Control Module
 - Link QC samples
 - Validate against QC results
 - Flag QC failures

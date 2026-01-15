@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Rule Builder</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .form-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group label.required::after { content: " *"; color: #e74c3c; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .condition-builder { background: #f8f9fa; padding: 1.5rem; border-radius: 4px; margin: 1rem 0; }
+        .condition-item { background: white; padding: 1rem; border-radius: 4px; margin-bottom: 1rem; border-left: 4px solid #3498db; }
+        .condition-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 1rem; align-items: center; }
+        .action-builder { background: #f8f9fa; padding: 1.5rem; border-radius: 4px; margin: 1rem 0; }
+        .action-item { background: white; padding: 1rem; border-radius: 4px; margin-bottom: 1rem; border-left: 4px solid #27ae60; }
+        .action-row { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; align-items: center; }
+        .btn { padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.9rem; margin-right: 0.5rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-small { padding: 0.25rem 0.75rem; font-size: 0.8rem; }
+        .btn:hover { opacity: 0.9; }
+        .form-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1; }
+        .info-box { background: #e8f4f8; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid #3498db; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Rule Builder</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="form-card">
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Create/Edit Rule</h2>
+            
+            <div class="info-box">
+                <strong>Rule Code:</strong> RULE-001 (Auto-generated) | <strong>Version:</strong> 1.2
+            </div>
+
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required">Rule Name</label>
+                        <input type="text" value="pH Range Validation (Chemical)" placeholder="Enter rule name">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Rule Type</label>
+                        <select>
+                            <option value="validation" selected>Validation</option>
+                            <option value="calculation">Calculation</option>
+                            <option value="workflow">Workflow</option>
+                            <option value="business">Business Logic</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea>Validates pH values for chemical analysis tests. Range: 6.5 - 8.5. Flags OOS if out of range.</textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Trigger Event</label>
+                        <select>
+                            <option value="on_result_entry" selected>On Result Entry</option>
+                            <option value="on_approval">On Approval</option>
+                            <option value="on_save">On Save</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <input type="number" value="1" min="1" max="10">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Conditions (IF)</label>
+                    <div class="condition-builder">
+                        <div class="condition-item">
+                            <div class="condition-row">
+                                <select>
+                                    <option value="parameter">Parameter</option>
+                                    <option value="test_category" selected>Test Category</option>
+                                    <option value="sample_type">Sample Type</option>
+                                </select>
+                                <select>
+                                    <option value="equals" selected>Equals</option>
+                                    <option value="not_equals">Not Equals</option>
+                                    <option value="contains">Contains</option>
+                                </select>
+                                <input type="text" value="Chemical" placeholder="Value">
+                                <select>
+                                    <option value="and" selected>AND</option>
+                                    <option value="or">OR</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="condition-item">
+                            <div class="condition-row">
+                                <select>
+                                    <option value="parameter" selected>Parameter</option>
+                                    <option value="test_category">Test Category</option>
+                                    <option value="sample_type">Sample Type</option>
+                                </select>
+                                <select>
+                                    <option value="equals">Equals</option>
+                                    <option value="not_equals">Not Equals</option>
+                                    <option value="less_than">Less Than</option>
+                                    <option value="greater_than">Greater Than</option>
+                                    <option value="between" selected>Between</option>
+                                </select>
+                                <input type="text" value="pH" placeholder="Parameter">
+                                <input type="text" value="6.5-8.5" placeholder="Range">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-small">+ Add Condition</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Actions (THEN)</label>
+                    <div class="action-builder">
+                        <div class="action-item">
+                            <div class="action-row">
+                                <select>
+                                    <option value="validate_pass">Validate - Pass</option>
+                                    <option value="validate_fail" selected>Validate - Fail</option>
+                                    <option value="show_warning">Show Warning</option>
+                                    <option value="flag_oos">Flag OOS</option>
+                                    <option value="require_field">Require Field</option>
+                                </select>
+                                <input type="text" value="pH value out of acceptable range (6.5-8.5)" placeholder="Message">
+                            </div>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-row">
+                                <select>
+                                    <option value="flag_oos" selected>Flag OOS</option>
+                                    <option value="validate_pass">Validate - Pass</option>
+                                    <option value="validate_fail">Validate - Fail</option>
+                                    <option value="show_warning">Show Warning</option>
+                                </select>
+                                <input type="text" value="Out of specification" placeholder="Reason">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-success btn-small">+ Add Action</button>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary">Test Rule</button>
+                    <button type="submit" class="btn btn-success">Save Rule</button>
+                    <a href="rules-list.html" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Create/Edit Party</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .form-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; border-bottom: 2px solid #ecf0f1; flex-wrap: wrap; }
+        .tab { padding: 0.75rem 1.5rem; background: #ecf0f1; color: #7f8c8d; border: none; border-radius: 4px 4px 0 0; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+        .tab.active { background: #3498db; color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group label.required::after { content: " *"; color: #e74c3c; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .form-group textarea { min-height: 80px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+        .gstin-validation { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; }
+        .gstin-valid { color: #27ae60; font-weight: 600; }
+        .gstin-invalid { color: #e74c3c; font-weight: 600; }
+        .address-section { background: #f8f9fa; padding: 1rem; border-radius: 4px; margin-bottom: 1rem; }
+        .address-section h4 { color: #2c3e50; margin-bottom: 1rem; }
+        .contacts-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .contacts-table th, .contacts-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .contacts-table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .contacts-table input, .contacts-table select { width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; }
+        .documents-list { list-style: none; margin-top: 1rem; }
+        .documents-list li { padding: 0.75rem; background: #f8f9fa; border-radius: 4px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .statistics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .stat-card { background: #f8f9fa; padding: 1rem; border-radius: 4px; text-align: center; }
+        .stat-card .value { font-size: 1.5rem; font-weight: bold; color: #2c3e50; }
+        .stat-card .label { font-size: 0.9rem; color: #7f8c8d; margin-top: 0.5rem; }
+        .history-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .history-table th, .history-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .history-table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; margin-right: 1rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn-small { padding: 0.5rem 1rem; font-size: 0.9rem; }
+        .btn:hover { opacity: 0.9; }
+        .form-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1; }
+        .info-box { background: #e8f4f8; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid #3498db; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Party Management</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="form-card">
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Create/Edit Party</h2>
+            
+            <div class="info-box">
+                <strong>Party Code:</strong> PRT-001 (Auto-generated)
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('basic')">Basic Information</button>
+                <button class="tab" onclick="showTab('contact')">Contact Information</button>
+                <button class="tab" onclick="showTab('addresses')">Addresses</button>
+                <button class="tab" onclick="showTab('gst')">GST Information</button>
+                <button class="tab" onclick="showTab('tds')">TDS Configuration</button>
+                <button class="tab" onclick="showTab('billing')">Billing Preferences</button>
+                <button class="tab" onclick="showTab('contacts')">Contacts</button>
+                <button class="tab" onclick="showTab('documents')">Documents</button>
+                <button class="tab" onclick="showTab('statistics')">Statistics</button>
+                <button class="tab" onclick="showTab('history')">History</button>
+            </div>
+
+            <form>
+                <!-- Basic Information Tab -->
+                <div id="basic" class="tab-content active">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Party Name</label>
+                            <input type="text" value="ABC Pharmaceuticals Ltd." placeholder="Enter party name">
+                        </div>
+                        <div class="form-group">
+                            <label>Display Name</label>
+                            <input type="text" value="ABC Pharma" placeholder="Enter display name">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Party Type</label>
+                            <select>
+                                <option value="customer" selected>Customer</option>
+                                <option value="vendor">Vendor</option>
+                                <option value="both">Both</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Business Type</label>
+                            <select>
+                                <option value="company" selected>Company</option>
+                                <option value="individual">Individual</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="llp">LLP</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Registration Number</label>
+                            <input type="text" value="U24242MH2010PLC123456" placeholder="Enter registration number">
+                        </div>
+                        <div class="form-group">
+                            <label>PAN</label>
+                            <input type="text" value="AABC1234M" placeholder="Enter PAN">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Industry</label>
+                        <input type="text" value="Pharmaceuticals" placeholder="Enter industry">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select>
+                            <option value="active" selected>Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="blocked">Blocked</option>
+                            <option value="suspended">Suspended</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Contact Information Tab -->
+                <div id="contact" class="tab-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Contact Person</label>
+                            <input type="text" value="Mr. Amit Sharma" placeholder="Enter contact person name">
+                        </div>
+                        <div class="form-group">
+                            <label>Designation</label>
+                            <input type="text" value="Manager - Quality Control" placeholder="Enter designation">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Phone</label>
+                            <input type="tel" value="+91 22 1234 5678" placeholder="Enter phone number">
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Mobile</label>
+                            <input type="tel" value="+91 98765 43210" placeholder="Enter mobile number">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Email</label>
+                            <input type="email" value="amit@abcpharma.com" placeholder="Enter email address">
+                        </div>
+                        <div class="form-group">
+                            <label>Alternate Email</label>
+                            <input type="email" value="info@abcpharma.com" placeholder="Enter alternate email">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Website</label>
+                            <input type="url" value="https://www.abcpharma.com" placeholder="Enter website URL">
+                        </div>
+                        <div class="form-group">
+                            <label>Fax</label>
+                            <input type="text" value="+91 22 1234 5679" placeholder="Enter fax number">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Addresses Tab -->
+                <div id="addresses" class="tab-content">
+                    <div class="address-section">
+                        <h4>Billing Address</h4>
+                        <div class="form-group">
+                            <label>Address Line 1</label>
+                            <input type="text" value="123, Industrial Area">
+                        </div>
+                        <div class="form-group">
+                            <label>Address Line 2</label>
+                            <input type="text" value="Andheri East">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" value="Mumbai">
+                            </div>
+                            <div class="form-group">
+                                <label>State</label>
+                                <select>
+                                    <option value="maharashtra" selected>Maharashtra</option>
+                                    <option value="gujarat">Gujarat</option>
+                                    <option value="karnataka">Karnataka</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Pincode</label>
+                                <input type="text" value="400069">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Country</label>
+                            <input type="text" value="India" readonly style="background: #ecf0f1;">
+                        </div>
+                    </div>
+
+                    <div class="address-section">
+                        <h4>Shipping Address</h4>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" checked> Same as Billing Address
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>Address Line 1</label>
+                            <input type="text" value="123, Industrial Area">
+                        </div>
+                        <div class="form-group">
+                            <label>Address Line 2</label>
+                            <input type="text" value="Andheri East">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" value="Mumbai">
+                            </div>
+                            <div class="form-group">
+                                <label>State</label>
+                                <select>
+                                    <option value="maharashtra" selected>Maharashtra</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Pincode</label>
+                                <input type="text" value="400069">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-small">+ Add Another Address</button>
+                </div>
+
+                <!-- GST Information Tab -->
+                <div id="gst" class="tab-content">
+                    <div class="form-group">
+                        <label class="required">GSTIN</label>
+                        <input type="text" id="gstin" value="27AABC1234M1Z5" placeholder="Enter 15-digit GSTIN" maxlength="15" onblur="validateGSTIN()">
+                        <div class="gstin-validation" id="gstinValidation">
+                            <span class="gstin-valid">✓ Valid GSTIN</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Registration Type</label>
+                            <select>
+                                <option value="regular" selected>Regular</option>
+                                <option value="composition">Composition</option>
+                                <option value="unregistered">Unregistered</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Registration Date</label>
+                            <input type="date" value="2010-04-01">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>GST Certificate</label>
+                        <input type="file" accept=".pdf,.jpg,.png">
+                        <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Upload GST certificate (PDF, JPG, PNG - Max 5MB)</small>
+                    </div>
+                </div>
+
+                <!-- TDS Configuration Tab -->
+                <div id="tds" class="tab-content">
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" checked> TDS Applicable
+                        </label>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">TDS Section Code</label>
+                            <select>
+                                <option value="194A" selected>194A - Interest (Other than Interest on Securities)</option>
+                                <option value="194C">194C - Payments to Contractors</option>
+                                <option value="194H">194H - Commission or Brokerage</option>
+                                <option value="194J">194J - Fees for Professional or Technical Services</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="required">TDS Rate (%)</label>
+                            <input type="number" step="0.01" value="10.00" placeholder="Enter TDS rate">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>TDS Threshold (₹)</label>
+                            <input type="number" step="0.01" value="30000.00" placeholder="Enter threshold amount">
+                        </div>
+                        <div class="form-group">
+                            <label class="required">TDS PAN</label>
+                            <input type="text" value="AABC1234M" placeholder="Enter TDS PAN">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing Preferences Tab -->
+                <div id="billing" class="tab-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Currency</label>
+                            <select>
+                                <option value="INR" selected>INR - Indian Rupee</option>
+                                <option value="USD">USD - US Dollar</option>
+                                <option value="EUR">EUR - Euro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Language</label>
+                            <select>
+                                <option value="en" selected>English</option>
+                                <option value="hi">Hindi</option>
+                                <option value="mr">Marathi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Payment Terms</label>
+                            <select>
+                                <option value="net15" selected>Net 15 Days</option>
+                                <option value="net30">Net 30 Days</option>
+                                <option value="net45">Net 45 Days</option>
+                                <option value="net60">Net 60 Days</option>
+                                <option value="due_on_receipt">Due on Receipt</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Credit Limit (₹)</label>
+                            <input type="number" step="0.01" value="500000.00" placeholder="Enter credit limit">
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Current Outstanding:</strong> ₹1,25,000.00 | <strong>Credit Utilization:</strong> 25%
+                    </div>
+                </div>
+
+                <!-- Contacts Tab -->
+                <div id="contacts" class="tab-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="color: #2c3e50;">Additional Contacts</h3>
+                        <button type="button" class="btn btn-success btn-small">+ Add Contact</button>
+                    </div>
+                    <table class="contacts-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Designation</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="text" value="Ms. Neha Patel"></td>
+                                <td><input type="text" value="Accounts Manager"></td>
+                                <td><input type="tel" value="+91 98765 43220"></td>
+                                <td><input type="email" value="neha@abcpharma.com"></td>
+                                <td><a href="#" style="color: #e74c3c;">Delete</a></td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" value="Mr. Ravi Mehta"></td>
+                                <td><input type="text" value="Technical Manager"></td>
+                                <td><input type="tel" value="+91 98765 43221"></td>
+                                <td><input type="email" value="ravi@abcpharma.com"></td>
+                                <td><a href="#" style="color: #e74c3c;">Delete</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Documents Tab -->
+                <div id="documents" class="tab-content">
+                    <div class="form-group">
+                        <label>Upload Document</label>
+                        <input type="file" accept=".pdf,.doc,.docx,.jpg,.png">
+                        <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Upload documents (PDF, DOC, DOCX, JPG, PNG - Max 10MB)</small>
+                    </div>
+                    <ul class="documents-list">
+                        <li>
+                            <div>
+                                <strong>GST Certificate.pdf</strong><br>
+                                <small>Uploaded on 2024-01-15 by Dr. Rajesh Kumar</small>
+                            </div>
+                            <a href="#" style="color: #e74c3c;">Delete</a>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>PAN Card.pdf</strong><br>
+                                <small>Uploaded on 2024-01-15 by Dr. Rajesh Kumar</small>
+                            </div>
+                            <a href="#" style="color: #e74c3c;">Delete</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Statistics Tab -->
+                <div id="statistics" class="tab-content">
+                    <div class="statistics-grid">
+                        <div class="stat-card">
+                            <div class="value">247</div>
+                            <div class="label">Total Samples</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value">523</div>
+                            <div class="label">Total Tests</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value">₹12,50,000</div>
+                            <div class="label">Total Revenue</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value">₹1,25,000</div>
+                            <div class="label">Outstanding</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value">₹5,060</div>
+                            <div class="label">Average Order Value</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value">95%</div>
+                            <div class="label">On-Time Delivery</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <strong>Last Sample Date:</strong> 2024-01-16<br>
+                        <strong>Last Payment Date:</strong> 2024-01-10<br>
+                        <strong>Payment Delay (Avg):</strong> 5 days
+                    </div>
+                </div>
+
+                <!-- History Tab -->
+                <div id="history" class="tab-content">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Changed By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2024-01-15 10:30</td>
+                                <td>Status Change</td>
+                                <td>Status changed from Inactive to Active</td>
+                                <td>Dr. Rajesh Kumar</td>
+                            </tr>
+                            <tr>
+                                <td>2024-01-10 14:20</td>
+                                <td>Payment</td>
+                                <td>Payment of ₹50,000 received</td>
+                                <td>Accounts Manager</td>
+                            </tr>
+                            <tr>
+                                <td>2024-01-05 09:15</td>
+                                <td>Update</td>
+                                <td>GST information updated</td>
+                                <td>Dr. Rajesh Kumar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Save Party</button>
+                    <button type="button" class="btn btn-primary">Save & New</button>
+                    <a href="party-list.html" class="btn btn-secondary">Cancel</a>
+                    <button type="button" class="btn btn-danger">Block Party</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function validateGSTIN() {
+            const gstin = document.getElementById('gstin').value;
+            const validationDiv = document.getElementById('gstinValidation');
+            
+            if (gstin.length === 15) {
+                // Basic format validation (2 digits + 10 chars + 1 char + 1 char + 1 char)
+                const pattern = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
+                if (pattern.test(gstin)) {
+                    validationDiv.innerHTML = '<span class="gstin-valid">✓ Valid GSTIN</span>';
+                } else {
+                    validationDiv.innerHTML = '<span class="gstin-invalid">✗ Invalid GSTIN Format</span>';
+                }
+            } else if (gstin.length > 0) {
+                validationDiv.innerHTML = '<span class="gstin-invalid">✗ GSTIN must be 15 characters</span>';
+            } else {
+                validationDiv.innerHTML = '';
+            }
+        }
+    </script>
+</body>
+</html>
+

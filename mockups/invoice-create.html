@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Create Invoice</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1400px; margin: 2rem auto; padding: 0 2rem; }
+        .form-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2c3e50; font-weight: 600; }
+        .form-group label.required::after { content: " *"; color: #e74c3c; }
+        .form-group input, .form-group select { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .info-box { background: #e8f4f8; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid #3498db; }
+        .warning-box { background: #fff3cd; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid #f39c12; }
+        .items-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .items-table th, .items-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .items-table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .items-table input, .items-table select { width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; }
+        .summary-section { background: #f8f9fa; padding: 1.5rem; border-radius: 4px; margin-top: 1.5rem; }
+        .summary-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1; }
+        .summary-row:last-child { border-bottom: none; font-weight: bold; font-size: 1.1rem; }
+        .summary-label { color: #7f8c8d; }
+        .summary-value { color: #2c3e50; font-weight: 600; }
+        .btn { padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 1rem; margin-right: 1rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-small { padding: 0.5rem 1rem; font-size: 0.9rem; }
+        .btn:hover { opacity: 0.9; }
+        .form-actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecf0f1; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 LIMS - Invoice Management</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="form-card">
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Create Invoice</h2>
+            
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required">Party</label>
+                        <select id="partySelect" onchange="updatePartyInfo()">
+                            <option value="">-- Select Party --</option>
+                            <option value="1" selected>ABC Pharmaceuticals Ltd. (PRT-001)</option>
+                            <option value="2">XYZ Chemicals Pvt. Ltd. (PRT-002)</option>
+                            <option value="3">DEF Food Industries (PRT-003)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Invoice Date</label>
+                        <input type="date" value="2024-01-16">
+                    </div>
+                </div>
+
+                <div class="info-box" id="partyInfo">
+                    <strong>Party Details:</strong> ABC Pharmaceuticals Ltd. | GSTIN: 27AABC1234M1Z5 | 
+                    <strong>Outstanding:</strong> ₹1,25,000.00 | <strong>Credit Limit:</strong> ₹5,00,000.00 | 
+                    <strong>Credit Utilization:</strong> 25%
+                </div>
+
+                <div class="warning-box" id="creditWarning" style="display: none;">
+                    <strong>⚠ Warning:</strong> Credit limit will be exceeded if this invoice is generated.
+                </div>
+
+                <div class="form-group">
+                    <label>Samples</label>
+                    <select multiple style="min-height: 100px;">
+                        <option value="1" selected>SMP-2024-00123 - Finished Product</option>
+                        <option value="2" selected>SMP-2024-00124 - Raw Material</option>
+                        <option value="3">SMP-2024-00125 - Water Sample</option>
+                    </select>
+                    <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Hold Ctrl/Cmd to select multiple samples</small>
+                </div>
+
+                <div class="form-group">
+                    <h3 style="color: #2c3e50; margin-bottom: 1rem;">Invoice Items</h3>
+                    <button type="button" class="btn btn-success btn-small" onclick="addItem()">+ Add Item</button>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>Sample</th>
+                                <th>Test</th>
+                                <th>Quantity</th>
+                                <th>Rate (₹)</th>
+                                <th>Amount (₹)</th>
+                                <th>Discount (%)</th>
+                                <th>Net Amount (₹)</th>
+                                <th>HSN Code</th>
+                                <th>Tax (%)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                            <tr>
+                                <td>SMP-2024-00123</td>
+                                <td>
+                                    <select>
+                                        <option value="1" selected>TST-001 - pH Analysis</option>
+                                        <option value="2">TST-002 - Moisture Content</option>
+                                        <option value="3">TST-003 - Dissolution Test</option>
+                                    </select>
+                                </td>
+                                <td><input type="number" value="1" min="1" style="width: 60px;"></td>
+                                <td><input type="number" step="0.01" value="450.00" readonly style="background: #ecf0f1;"></td>
+                                <td>₹450.00</td>
+                                <td><input type="number" step="0.01" value="10.00" style="width: 80px;">%</td>
+                                <td>₹405.00</td>
+                                <td>90278000</td>
+                                <td>18%</td>
+                                <td><a href="#" style="color: #e74c3c;" onclick="removeItem(this); return false;">Delete</a></td>
+                            </tr>
+                            <tr>
+                                <td>SMP-2024-00123</td>
+                                <td>
+                                    <select>
+                                        <option value="2" selected>TST-002 - Moisture Content</option>
+                                        <option value="1">TST-001 - pH Analysis</option>
+                                        <option value="3">TST-003 - Dissolution Test</option>
+                                    </select>
+                                </td>
+                                <td><input type="number" value="1" min="1" style="width: 60px;"></td>
+                                <td><input type="number" step="0.01" value="360.00" readonly style="background: #ecf0f1;"></td>
+                                <td>₹360.00</td>
+                                <td><input type="number" step="0.01" value="0.00" style="width: 80px;">%</td>
+                                <td>₹360.00</td>
+                                <td>90278000</td>
+                                <td>18%</td>
+                                <td><a href="#" style="color: #e74c3c;" onclick="removeItem(this); return false;">Delete</a></td>
+                            </tr>
+                            <tr>
+                                <td>SMP-2024-00124</td>
+                                <td>
+                                    <select>
+                                        <option value="4" selected>TST-004 - Heavy Metals Analysis</option>
+                                        <option value="1">TST-001 - pH Analysis</option>
+                                        <option value="2">TST-002 - Moisture Content</option>
+                                    </select>
+                                </td>
+                                <td><input type="number" value="1" min="1" style="width: 60px;"></td>
+                                <td><input type="number" step="0.01" value="1080.00" readonly style="background: #ecf0f1;"></td>
+                                <td>₹1,080.00</td>
+                                <td><input type="number" step="0.01" value="0.00" style="width: 80px;">%</td>
+                                <td>₹1,080.00</td>
+                                <td>90278000</td>
+                                <td>18%</td>
+                                <td><a href="#" style="color: #e74c3c;" onclick="removeItem(this); return false;">Delete</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="summary-section">
+                    <h3 style="color: #2c3e50; margin-bottom: 1rem;">Invoice Summary</h3>
+                    <div class="summary-row">
+                        <span class="summary-label">Subtotal:</span>
+                        <span class="summary-value" id="subtotal">₹1,845.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Total Discount:</span>
+                        <span class="summary-value" id="totalDiscount">₹45.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Taxable Amount:</span>
+                        <span class="summary-value" id="taxableAmount">₹1,800.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">CGST (9%):</span>
+                        <span class="summary-value" id="cgst">₹162.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">SGST (9%):</span>
+                        <span class="summary-value" id="sgst">₹162.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">IGST (18%):</span>
+                        <span class="summary-value" id="igst">₹0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Total Tax:</span>
+                        <span class="summary-value" id="totalTax">₹324.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">TDS (10%):</span>
+                        <span class="summary-value" id="tds">₹180.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Total Amount:</span>
+                        <span class="summary-value" id="totalAmount">₹1,944.00</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Payment Terms</label>
+                        <select>
+                            <option value="net15" selected>Net 15 Days</option>
+                            <option value="net30">Net 30 Days</option>
+                            <option value="net45">Net 45 Days</option>
+                            <option value="due_on_receipt">Due on Receipt</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" value="2024-01-31" readonly style="background: #ecf0f1;">
+                        <small style="color: #7f8c8d; margin-top: 0.25rem; display: block;">Auto-calculated based on payment terms</small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary" onclick="calculate()">Calculate</button>
+                    <button type="submit" class="btn btn-primary">Save Proforma</button>
+                    <button type="button" class="btn btn-success" onclick="generateFinal()">Generate Final Invoice</button>
+                    <button type="button" class="btn btn-primary" onclick="previewPDF()">Preview PDF</button>
+                    <a href="invoice-list.html" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function updatePartyInfo() {
+            const party = document.getElementById('partySelect').value;
+            // Update party info box based on selection
+            // This would normally fetch from backend
+        }
+
+        function addItem() {
+            const tbody = document.getElementById('itemsTableBody');
+            const newRow = tbody.insertRow();
+            newRow.innerHTML = `
+                <td><input type="text" value="SMP-2024-00125" placeholder="Sample ID"></td>
+                <td>
+                    <select>
+                        <option value="">-- Select Test --</option>
+                        <option value="1">TST-001 - pH Analysis</option>
+                        <option value="2">TST-002 - Moisture Content</option>
+                    </select>
+                </td>
+                <td><input type="number" value="1" min="1" style="width: 60px;"></td>
+                <td><input type="number" step="0.01" value="0.00" readonly style="background: #ecf0f1;"></td>
+                <td>₹0.00</td>
+                <td><input type="number" step="0.01" value="0.00" style="width: 80px;">%</td>
+                <td>₹0.00</td>
+                <td>90278000</td>
+                <td>18%</td>
+                <td><a href="#" style="color: #e74c3c;" onclick="removeItem(this); return false;">Delete</a></td>
+            `;
+        }
+
+        function removeItem(link) {
+            link.closest('tr').remove();
+            calculate();
+        }
+
+        function calculate() {
+            // Calculate totals
+            // This would normally calculate from table values
+            alert('Invoice calculated');
+        }
+
+        function generateFinal() {
+            if (confirm('Generate final invoice? This cannot be edited later.')) {
+                alert('Final invoice generated: INV-2024-00006');
+                window.location.href = 'invoice-view.html?id=6';
+            }
+        }
+
+        function previewPDF() {
+            alert('Opening PDF preview...');
+        }
+    </script>
+</body>
+</html>
+

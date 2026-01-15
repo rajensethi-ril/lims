@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMS - Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav { background: #34495e; padding: 0.5rem 2rem; }
+        .nav a { color: white; text-decoration: none; margin-right: 2rem; padding: 0.5rem 1rem; display: inline-block; border-radius: 4px; transition: background 0.3s; }
+        .nav a:hover { background: #2c3e50; }
+        .container { max-width: 1400px; margin: 2rem auto; padding: 0 2rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .stat-card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .stat-card h3 { color: #7f8c8d; font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .stat-card .value { font-size: 2rem; font-weight: bold; color: #2c3e50; }
+        .stat-card .change { color: #27ae60; font-size: 0.8rem; margin-top: 0.5rem; }
+        .stat-card .change.warning { color: #e74c3c; }
+        .section { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .section h2 { color: #2c3e50; margin-bottom: 1rem; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th, .table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .table th { background: #ecf0f1; font-weight: 600; color: #2c3e50; }
+        .table tr:hover { background: #f8f9fa; }
+        .badge { padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+        .badge-received { background: #3498db; color: white; }
+        .badge-progress { background: #f39c12; color: white; }
+        .badge-completed { background: #27ae60; color: white; }
+        .badge-pending { background: #95a5a6; color: white; }
+        .badge-approved { background: #27ae60; color: white; }
+        .badge-warning { background: #f39c12; color: white; }
+        .btn { padding: 0.5rem 1.5rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.9rem; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-warning { background: #f39c12; color: white; }
+        .btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 Laboratory Information Management System (LIMS)</h1>
+        <div>Welcome, <strong>Dr. Rajesh Kumar</strong> | Lab Manager</div>
+    </div>
+    <div class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="sample-list.html">Samples</a>
+        <a href="party-list.html">Party Management</a>
+        <a href="rate-card-standard.html">Rate Cards</a>
+        <a href="rate-card-party.html">Party Rates</a>
+        <a href="discount-list.html">Discounts</a>
+        <a href="invoice-list.html">Invoicing</a>
+        <a href="payment-entry.html">Payments</a>
+        <a href="test-workbench.html">Test Workbench</a>
+        <a href="test-master.html">Test Master</a>
+        <a href="rules-list.html">Rules Engine</a>
+        <a href="equipment-list.html">Equipment</a>
+        <a href="equipment-master.html">Equipment Master</a>
+        <a href="reports.html">Reports</a>
+        <a href="user-management.html">Users</a>
+    </div>
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Samples</h3>
+                <div class="value">247</div>
+                <div class="change">↑ 12 this week</div>
+            </div>
+            <div class="stat-card">
+                <h3>Tests in Progress</h3>
+                <div class="value">89</div>
+                <div class="change">↑ 5 today</div>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Approvals</h3>
+                <div class="value">23</div>
+                <div class="change warning">⚠ Requires attention</div>
+            </div>
+            <div class="stat-card">
+                <h3>Equipment Due Calibration</h3>
+                <div class="value">4</div>
+                <div class="change warning">⚠ Action required</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Parties</h3>
+                <div class="value">6</div>
+                <div class="change">↑ 1 this month</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Outstanding</h3>
+                <div class="value">₹52,000</div>
+                <div class="change warning">⚠ Review required</div>
+            </div>
+            <div class="stat-card">
+                <h3>Invoices Pending</h3>
+                <div class="value">5</div>
+                <div class="change">2 proforma, 3 final</div>
+            </div>
+            <div class="stat-card">
+                <h3>Recent Invoices</h3>
+                <div class="value">₹15,000</div>
+                <div class="change">Last 7 days</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2>Recent Samples</h2>
+                <a href="sample-list.html" class="btn btn-primary">View All</a>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sample ID</th>
+                        <th>Party/Customer</th>
+                        <th>Sample Type</th>
+                        <th>Status</th>
+                        <th>Received Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>SMP-2024-00123</strong></td>
+                        <td>ABC Pharmaceuticals Ltd.</td>
+                        <td>Finished Product</td>
+                        <td><span class="badge badge-progress">In Progress</span></td>
+                        <td>2024-01-15</td>
+                        <td><a href="sample-details.html?id=SMP-2024-00123" class="btn btn-primary">View</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMP-2024-00124</strong></td>
+                        <td>XYZ Chemicals Pvt. Ltd.</td>
+                        <td>Raw Material</td>
+                        <td><span class="badge badge-received">Received</span></td>
+                        <td>2024-01-16</td>
+                        <td><a href="sample-details.html?id=SMP-2024-00124" class="btn btn-primary">View</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SMP-2024-00125</strong></td>
+                        <td>DEF Food Industries</td>
+                        <td>Water Sample</td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td>2024-01-14</td>
+                        <td><a href="sample-details.html?id=SMP-2024-00125" class="btn btn-primary">View</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Pending Test Approvals</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sample ID</th>
+                        <th>Test Name</th>
+                        <th>Technician</th>
+                        <th>Status</th>
+                        <th>Submitted Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SMP-2024-00123</td>
+                        <td>pH Analysis</td>
+                        <td>Technician A</td>
+                        <td><span class="badge badge-pending">Pending Review</span></td>
+                        <td>2024-01-16 10:30</td>
+                        <td><a href="result-approval.html?id=123" class="btn btn-warning">Review</a></td>
+                    </tr>
+                    <tr>
+                        <td>SMP-2024-00124</td>
+                        <td>Moisture Content</td>
+                        <td>Technician B</td>
+                        <td><span class="badge badge-pending">Pending Review</span></td>
+                        <td>2024-01-16 11:15</td>
+                        <td><a href="result-approval.html?id=124" class="btn btn-warning">Review</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Equipment Calibration Alerts</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Equipment Code</th>
+                        <th>Equipment Name</th>
+                        <th>Last Calibration</th>
+                        <th>Next Due Date</th>
+                        <th>Days Remaining</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>EQ-001</td>
+                        <td>Analytical Balance</td>
+                        <td>2023-12-01</td>
+                        <td>2024-01-20</td>
+                        <td><strong style="color: #e74c3c;">4 days</strong></td>
+                        <td><span class="badge badge-warning">Due Soon</span></td>
+                    </tr>
+                    <tr>
+                        <td>EQ-005</td>
+                        <td>pH Meter</td>
+                        <td>2023-11-15</td>
+                        <td>2024-01-18</td>
+                        <td><strong style="color: #e74c3c;">2 days</strong></td>
+                        <td><span class="badge badge-warning">Due Soon</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2>Recent Invoices</h2>
+                <a href="invoice-list.html" class="btn btn-primary">View All</a>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Invoice Number</th>
+                        <th>Party</th>
+                        <th>Date</th>
+                        <th>Amount (₹)</th>
+                        <th>Outstanding (₹)</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>INV-2024-00001</strong></td>
+                        <td>ABC Pharmaceuticals Ltd.</td>
+                        <td>2024-01-15</td>
+                        <td>₹15,000.00</td>
+                        <td>₹5,000.00</td>
+                        <td><span class="badge badge-final">Final</span></td>
+                        <td><a href="invoice-view.html?id=1" class="btn btn-primary">View</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>PRO-2024-00002</strong></td>
+                        <td>XYZ Chemicals Pvt. Ltd.</td>
+                        <td>2024-01-16</td>
+                        <td>₹8,500.00</td>
+                        <td>₹8,500.00</td>
+                        <td><span class="badge badge-proforma">Proforma</span></td>
+                        <td><a href="invoice-view.html?id=2" class="btn btn-primary">View</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>INV-2024-00003</strong></td>
+                        <td>DEF Food Industries</td>
+                        <td>2024-01-14</td>
+                        <td>₹12,000.00</td>
+                        <td>₹0.00</td>
+                        <td><span class="badge badge-paid">Paid</span></td>
+                        <td><a href="invoice-view.html?id=3" class="btn btn-primary">View</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+
